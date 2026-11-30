@@ -15,7 +15,7 @@
   <a href="https://modrinth.com/mod/lifesteal-effect/">
     <img src="https://img.shields.io/badge/Modrinth-Download-1bd96a?style=for-the-badge&logo=modrinth" alt="Download on Modrinth">
   </a>
-</p>---
+</p>
 
 
 </div>
