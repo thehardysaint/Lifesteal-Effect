@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="lifesteal_effect_icon.png" alt="Lifesteal Effect Logo" width="150">
+
 # 🩸 Lifesteal Effect
 ### A lightweight, amplifier-driven Lifesteal status effect for Minecraft.
 
