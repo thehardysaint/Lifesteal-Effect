@@ -126,6 +126,6 @@ The compiled mod `.jar` will be output to the `build/libs/` directory.
 ## 📄 License & Credits
 
 **Developer:** hardysaint (Tanat)  
-**License:** See the `LICENSE` file in the repository for full terms.
+**License:** All Rights Reserved. See the `LICENSE.md` file in the repository for full terms.
 
 *Minecraft is a trademark of Mojang Studios. This project is entirely unofficial and is not affiliated with or endorsed by Mojang Studios or Microsoft.*
