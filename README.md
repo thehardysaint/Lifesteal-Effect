@@ -6,8 +6,17 @@
 ![Minecraft 1.20.1](https://img.shields.io/badge/Minecraft-1.20.1-green?style=flat-square)
 ![Forge 47.4.27](https://img.shields.io/badge/Forge-47.4.27-orange?style=flat-square)
 ![Java 17](https://img.shields.io/badge/Java-17-blue?style=flat-square)
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-f16436?style=flat-square)](https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect)
-[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1bd96a?style=flat-square)](https://modrinth.com/mod/lifesteal-effect)
+
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect">
+    <img src="https://img.shields.io/badge/CurseForge-Download-orange?style=for-the-badge&logo=curseforge" alt="Download on CurseForge">
+  </a>
+  <a href="https://modrinth.com/mod/lifesteal-effect/">
+    <img src="https://img.shields.io/badge/Modrinth-Download-1bd96a?style=for-the-badge&logo=modrinth" alt="Download on Modrinth">
+  </a>
+</p>---
+
 
 </div>
 
