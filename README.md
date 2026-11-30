@@ -1,87 +1,96 @@
+<div align="center">
+
 # 🩸 Lifesteal Effect
+### A lightweight, amplifier-driven Lifesteal status effect for Minecraft.
 
-**A lightweight Minecraft Forge mod that adds a scalable Lifesteal status effect.**
+![Minecraft 1.20.1](https://img.shields.io/badge/Minecraft-1.20.1-green?style=flat-square)
+![Forge 47.4.27](https://img.shields.io/badge/Forge-47.4.27-orange?style=flat-square)
+![Java 17](https://img.shields.io/badge/Java-17-blue?style=flat-square)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-f16436?style=flat-square)](https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1bd96a?style=flat-square)](https://modrinth.com/mod/lifesteal-effect)
 
-Restore health whenever you damage living entities. The amount of health restored scales with the effect amplifier, making Lifesteal useful for everything from subtle regeneration to extremely powerful healing.
-
-<p align="center">
-  <a href="https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect">
-    <img src="https://img.shields.io/badge/CurseForge-Download-orange?style=for-the-badge&logo=curseforge" alt="Download on CurseForge">
-  </a>
-  <a href="https://modrinth.com/mod/lifesteal-effect/">
-    <img src="https://img.shields.io/badge/Modrinth-Download-1bd96a?style=for-the-badge&logo=modrinth" alt="Download on Modrinth">
-  </a>
-</p>
+</div>
 
 ---
 
-## ✨ Features
+## ⚙️ Overview
 
-- **Scalable healing** — healing increases with the effect amplifier.
-- **Universal compatibility** — works when damaging players, mobs, and other living entities.
-- **Lightweight** — focused functionality without unnecessary features or dependencies.
-- **Server-side handling** — healing is processed server-side.
-- **Full amplifier range** — supports amplifier levels from `0` to `255`.
-- **Vanilla-style effect** — apply it using Minecraft's standard effect commands.
+**Lifesteal Effect** introduces a single, highly refined combat mechanic to Minecraft: a native status effect that restores health based on the damage you deal to living entities. 
 
-## ❤️ Healing System
+There are no bloated RPG systems, no unnecessary dependencies, and no forced gameplay loops. It is a clean, scalable healing effect that integrates seamlessly into vanilla gameplay, making it perfect for modpacks, servers, or players who just want a reliable way to sustain themselves in combat.
 
-The amount healed is determined by the effect amplifier.
+---
 
-**Formula:**
+## ❤️ Mechanics & Healing
 
-`Healing = max(0.5, amplifier) HP`
+When a player (or entity) has the `lifesteal:lifesteal` effect active, any damage dealt to a living entity converts into health. 
 
-| Amplifier | Health Restored | Hearts Restored |
-|---:|---:|---:|
-| 0 | 0.5 HP | ¼ heart |
-| 1 | 1 HP | ½ heart |
-| 2 | 2 HP | 1 heart |
-| 3 | 3 HP | 1½ hearts |
-| 5 | 5 HP | 2½ hearts |
-| 10 | 10 HP | 5 hearts |
-| 255 | 255 HP | 127½ hearts |
+The healing is entirely driven by the effect's amplifier level. This allows for everything from a subtle passive regeneration to massive, burst healing in heavy combat. Healing is calculated and applied **server-side**, ensuring smooth multiplayer compatibility and preventing client-side desyncs.
 
-*Healing cannot exceed the entity's maximum health.*
+### Healing Formula
+`Healing = max(0.5, amplifier) HP` *(Note: 2 HP = 1 Heart)*
 
-## 📦 Compatibility
+| Amplifier | Health Restored | Hearts Restored | Use Case |
+|:---------:|:---------------:|:---------------:|:---------|
+| **0**     | 0.5 HP          | ¼ Heart         | Subtle passive regeneration |
+| **1**     | 1.0 HP          | ½ Heart         | Standard, balanced lifesteal |
+| **2**     | 2.0 HP          | 1 Heart         | Sustained combat healing |
+| **5**     | 5.0 HP          | 2½ Hearts       | High-tier enchantment/potion equivalent |
+| **10**    | 10.0 HP         | 5 Hearts        | Boss-fight sustain |
+| **255**   | 255.0 HP        | 127½ Hearts     | Creative / God mode |
 
-| Requirement | Version |
-|---|---|
-| Minecraft | `1.20.1` |
-| Mod Loader | Forge |
-| Forge | `47.4.27` |
-| Java | `17` |
+*Healing per hit is capped at the entity's maximum health pool.*
 
-## 🚀 Installation
+---
 
-1. Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect) or [Modrinth](https://modrinth.com/mod/lifesteal-effect/).
-2. Make sure you have Minecraft `1.20.1` and the compatible Forge version installed.
-3. Place the downloaded `.jar` file into your Minecraft `mods` folder.
-4. Launch the game with your Forge profile.
+## 🎮 Usage & Commands
 
-## 🎮 Usage
+Because Lifesteal Effect hooks directly into Minecraft's native status effect system, you can apply it using standard vanilla commands. 
 
-Apply the Lifesteal effect using Minecraft's `/effect` command.
-
-**Amplifier 0:**
+**Basic Application:**
 ```mcfunction
-/effect give @s lifesteal:lifesteal infinite 0
+/effect give @s lifesteal:lifesteal <duration_in_seconds> <amplifier>
 ```
 
-**Amplifier 5:**
+**Examples:**
 ```mcfunction
+# Grants standard lifesteal (1 HP per hit) for 5 minutes (6000 ticks)
+/effect give @s lifesteal:lifesteal 6000 1
+
+# Grants massive lifesteal (5 HP per hit) indefinitely
 /effect give @s lifesteal:lifesteal infinite 5
 ```
 
-Replace `@s` with another valid target selector to apply the effect to other entities.
+---
+
+## 📦 Compatibility
+
+Lifesteal Effect is built for stability and performance on modern Minecraft versions.
+
+| Requirement | Version |
+|:------------|:--------|
+| **Minecraft** | `1.20.1` |
+| **Mod Loader** | Forge |
+| **Forge** | `47.4.27` |
+| **Java** | `17` |
+
+---
+
+## 🚀 Installation
+
+1. Ensure you have Minecraft **1.20.1** and the required **Forge** profile installed.
+2. Download the latest `.jar` from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect) or [Modrinth](https://modrinth.com/mod/lifesteal-effect).
+3. Drop the `.jar` file into your Minecraft `mods` directory.
+4. Launch the game. No configuration required.
+
+---
 
 ## 🛠️ Building from Source
 
-You can build the mod locally using Gradle.
+Want to tinker with the code or contribute? Clone the repository and build it locally using the Gradle wrapper.
 
 **Windows:**
-```bat
+```cmd
 gradlew.bat build
 ```
 
@@ -90,29 +99,21 @@ gradlew.bat build
 ./gradlew build
 ```
 
-The compiled `.jar` file will be generated in:
-
-```text
-build/libs/
-```
-
-## 📥 Downloads & Links
-
-| Platform | Link |
-|---|---|
-| CurseForge | [Download / View Project](https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect) |
-| Modrinth | [Download / View Project](https://modrinth.com/mod/lifesteal-effect/) |
-| GitHub | [Source Code & Issues](https://github.com/thehardysaint/Lifesteal-Effect) |
-
-## 👨‍💻 Credits
-
-**Developer:** [@hardysaint](https://github.com/thehardysaint)  
-**Developer name:** Tanat
-
-## 📄 License
-
-See the repository's `LICENSE` file for licensing terms.
+The compiled mod `.jar` will be output to the `build/libs/` directory.
 
 ---
 
-*Minecraft is a trademark of Mojang Studios. This project is not affiliated with or endorsed by Mojang Studios or Microsoft.*
+## 🔗 Links & Downloads
+
+* **CurseForge:** [View Project](https://www.curseforge.com/minecraft/mc-mods/lifesteal-effect)
+* **Modrinth:** [View Project](https://modrinth.com/mod/lifesteal-effect)
+* **Issues & Source:** [GitHub Repository](https://github.com/thehardysaint/Lifesteal-Effect)
+
+---
+
+## 📄 License & Credits
+
+**Developer:** hardysaint (Tanat)  
+**License:** See the `LICENSE` file in the repository for full terms.
+
+*Minecraft is a trademark of Mojang Studios. This project is entirely unofficial and is not affiliated with or endorsed by Mojang Studios or Microsoft.*
