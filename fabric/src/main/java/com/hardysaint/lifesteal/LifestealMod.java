@@ -39,6 +39,6 @@ public final class LifestealMod implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> LifestealConfig.load());
         ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, rm) -> LifestealConfig.load());
 
-        LOGGER.info("Lifesteal Effect initialized (Fabric, v{}).", "1.2.1");
+        LOGGER.info("Lifesteal Effect initialized (Fabric).");
     }
 }

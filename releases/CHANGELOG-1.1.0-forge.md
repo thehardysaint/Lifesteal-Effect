@@ -64,7 +64,7 @@ packages — those arrive in 1.2.1. `LifestealEvents.class` nearly doubles to
 [general]
   enabled = true
 
-ealing]
+[healing]
   healMode = FLAT                  # FLAT | LINEAR
   healBaseAmount = 0.5
   healPerAmplifier = 1.0           # LINEAR only

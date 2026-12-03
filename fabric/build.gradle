@@ -78,11 +78,17 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-jar {
-    def projectName = project.name
-    inputs.property "projectName", projectName
+// Predictable release artifact names shared with the Forge build convention:
+// lifesteal-<version>-<loader>.jar. Loom's remap tasks produce the published
+// artifacts, so the names are set there rather than on the intermediate jar.
+tasks.named('remapJar') {
+    archiveFileName = "lifesteal-${project.mod_version}-fabric.jar"
+}
 
-    from("LICENSE") {
-        rename { "${it}_${projectName}" }
-    }
+tasks.named('remapSourcesJar') {
+    archiveFileName = "lifesteal-${project.mod_version}-fabric-sources.jar"
+}
+
+jar {
+    from("../LICENSE.md")
 }

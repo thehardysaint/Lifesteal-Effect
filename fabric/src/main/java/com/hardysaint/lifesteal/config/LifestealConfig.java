@@ -142,7 +142,7 @@ public final class LifestealConfig {
         // [general]
         public boolean enabled = true;
 
-        // ealing]
+        // [healing]
         public HealMode healMode = HealMode.FLAT;
         public double healBaseAmount = 0.5;
         public double healPerAmplifier = 1.0;

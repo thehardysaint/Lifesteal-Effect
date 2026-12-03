@@ -94,4 +94,41 @@ All release JARs follow `lifesteal-<version>-<loader>.jar`:
 - `lifesteal-1.2.1-forge.jar`
 - `lifesteal-1.2.1-fabric.jar`
 
-Source zips follow `lifesteal-<version>-<loader>-src.zip`. Version 1.0.0 has no source archive (predates git history).
+Source zips follow `lifesteal-<version>-<loader>-src.zip`.
+
+---
+
+## [1.2.2] — Forge + Fabric — repository consolidation
+
+Brings the final fixes from the retired development repository into this repository and
+keeps Forge and Fabric at parity. Forge 1.2.2 was previously published from the retired
+repository; this source tree is the consolidated version for both loaders.
+
+### Fixed
+- `onlySelf` now actually works. In 1.2.1 it was defined and documented but never read:
+  `true` (default) sends the HUD notification to the attacker only, `false` also sends it
+  to players within 32 blocks in the same dimension.
+- Thrown items (snowballs, eggs) and fireballs are classified as projectiles, so
+  `allowProjectile` gates them as documented instead of lumping them in with thorns/TNT.
+- Self-inflicted damage no longer triggers lifesteal, even from modded damage sources.
+- The heart bounce is no longer cut short when `heartBounceDurationTicks` is longer than
+  `popupDurationTicks`; events are kept until their longest animation finishes.
+
+### Changed
+- HUD overlay is a single allocation-free pass per frame: the "+N" label is formatted once
+  when the packet arrives instead of every frame.
+- Corrected the `allowProjectile` / `allowIndirect` config comments and the `onlySelf`
+  documentation in both loaders.
+- Bumped `mod_version` to `1.2.2` in both `forge/` and `fabric/`.
+
+### Technical
+- Migrated the GitHub Actions build and tag-driven release workflows to this repository,
+  building Forge and Fabric independently.
+- Restored the mod icon and effect texture assets that were missing from both loaders.
+- Added the missing Gradle wrapper JARs so `./gradlew` works in CI and locally.
+- Restored the original per-version changelogs and archived the original release artifacts
+  under `historical/` (see `docs/HISTORICAL-RELEASES.md`).
+
+### Compatibility
+- Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.15.11 / Fabric API 0.92.12+1.20.1,
+  Java 17. No gameplay balance changes.

@@ -85,7 +85,7 @@ only difference from the Forge config is the **omission of `visualOnlySelf`**
 // [general]
 "enabled": true,
 
-ealing]
+// [healing]
 "healMode": "FLAT",                 // "FLAT" | "LINEAR"
 "healBaseAmount": 0.5,              // HP (1 HP = half a heart)
 "healPerAmplifier": 1.0,            // LINEAR only

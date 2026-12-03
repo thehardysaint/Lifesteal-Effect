@@ -72,6 +72,10 @@ processResources {
 }
 
 jar {
+    // Predictable release artifact name shared with the Fabric build convention:
+    // lifesteal-<version>-<loader>.jar
+    archiveFileName = "lifesteal-${mod_version}-forge.jar"
+
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,

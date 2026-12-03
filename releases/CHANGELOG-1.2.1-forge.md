@@ -67,7 +67,7 @@ com/hardysaint/lifesteal/network/ModMessages.class                 3919 B
 [general]
   enabled = true                              # master toggle
 
-ealing]
+[healing]
   healMode = FLAT                             # FLAT | LINEAR
   healBaseAmount = 0.5                        # HP (1 HP = half a heart)
   healPerAmplifier = 1.0                      # LINEAR only

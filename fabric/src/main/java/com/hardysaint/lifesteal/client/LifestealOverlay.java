@@ -61,11 +61,15 @@ public final class LifestealOverlay {
         long popupDurationMs = LifestealConfig.visualPopupDurationTicks() * 50L;
         long bounceDurationMs = LifestealConfig.visualHeartBounceDurationTicks() * 50L;
 
+        // Keep an event around until both of its animations are done, otherwise a
+        // bounce configured longer than the popup would be cut short.
+        long keepDurationMs = Math.max(popupDurationMs, bounceDurationMs);
+
         // Drop expired events.
         Iterator<ClientLifestealVisuals.HealEvent> it = ClientLifestealVisuals.active().iterator();
         while (it.hasNext()) {
             ClientLifestealVisuals.HealEvent ev = it.next();
-            if (ev.ageMillis(now) > popupDurationMs) {
+            if (ev.ageMillis(now) > keepDurationMs) {
                 it.remove();
             }
         }

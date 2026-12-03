@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Build scripts keep their native line endings so the Windows wrappers work.
+*.bat text eol=crlf
+gradlew text eol=lf
+
+# Release artifacts are binary and must never be line-ending converted.
+*.jar binary
+*.zip binary
+*.png binary

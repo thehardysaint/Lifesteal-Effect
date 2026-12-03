@@ -86,7 +86,9 @@ public final class LifestealEvents {
         boolean isMelee = source.is(DamageTypes.PLAYER_ATTACK);
         boolean isProjectile = source.is(DamageTypes.ARROW)
                 || source.is(DamageTypes.TRIDENT)
-                || source.is(DamageTypes.MOB_PROJECTILE);
+                || source.is(DamageTypes.MOB_PROJECTILE)
+                || source.is(DamageTypes.THROWN)
+                || source.is(DamageTypes.FIREBALL);
 
         if (isMelee) {
             // Melee is always allowed (the core use case). No further source gate.
@@ -102,6 +104,10 @@ public final class LifestealEvents {
         }
 
         // --- Target filtering -------------------------------------------------
+        if (target == attacker) {
+            // Self-inflicted damage never lifesteals, even from modded sources.
+            return;
+        }
         if (LifestealConfig.blacklistPlayers() && target instanceof Player) {
             return;
         }

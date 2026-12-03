@@ -1,0 +1,196 @@
+name: Release
+
+# Publishing a release is a tag push:
+#   git tag -a v1.2.2 -m "Lifesteal Effect 1.2.2" && git push origin v1.2.2
+#
+# If historical/1.20.1/<loader>/<version>/ exists (the original compiled JAR,
+# matching source archive and changelog recovered from the retired development
+# repository's archive), those exact files are published unchanged. Otherwise
+# the workflow builds Forge and Fabric from source, packages a source archive
+# per loader and publishes the changelog from releases/.
+#
+# It can also be run manually from the Actions tab.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.2.2).'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# Serialise releases so they are published in the order the tags are pushed.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Resolve version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      historical: ${{ steps.resolve.outputs.historical }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version and release kind
+        id: resolve
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          VERSION="${VERSION#v}"
+          if [ -z "$VERSION" ]; then
+            echo "::error::No version resolved."
+            exit 1
+          fi
+
+          HISTORICAL=false
+          if find historical -type d -name "$VERSION" | grep -q .; then
+            HISTORICAL=true
+          fi
+
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "historical=${HISTORICAL}" >> "$GITHUB_OUTPUT"
+          echo "Releasing ${VERSION} (historical assets: ${HISTORICAL})"
+
+  historical:
+    name: Publish historical release
+    needs: prepare
+    if: needs.prepare.outputs.historical == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Collect the original archived files
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ needs.prepare.outputs.version }}"
+          mkdir -p out
+          while IFS= read -r -d '' dir; do
+            for f in "$dir"/*; do
+              case "$f" in
+                *.jar|*.zip) cp "$f" "out/$(basename "$f")" ;;
+                *CHANGELOG*.md) cp "$f" "out/$(basename "$f")" ;;
+              esac
+            done
+          done < <(find historical -type d -name "$VERSION" -print0)
+
+          if [ -z "$(ls -A out)" ]; then
+            echo "::error::No archived assets found for ${VERSION}."
+            exit 1
+          fi
+
+          : > release-notes.md
+          for f in out/*CHANGELOG*.md; do
+            cat "$f" >> release-notes.md
+            printf '\n\n---\n\n' >> release-notes.md
+          done
+          {
+            echo ""
+            echo "These files are the **original archived release artifacts**, published byte-for-byte"
+            echo "unchanged. See \`docs/HISTORICAL-RELEASES.md\` in the repository for provenance and"
+            echo "SHA-256 checksums."
+          } >> release-notes.md
+
+          ls -l out
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.prepare.outputs.version }}
+          name: Lifesteal Effect v${{ needs.prepare.outputs.version }}
+          body_path: release-notes.md
+          files: out/*
+          fail_on_unmatched_files: true
+
+  current:
+    name: Build and publish release
+    needs: prepare
+    if: needs.prepare.outputs.historical != 'true'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check the version matches both loaders
+        shell: bash
+        run: |
+          set -euo pipefail
+          for loader in forge fabric; do
+            MOD_VERSION="$(grep -E '^mod_version=' "$loader/gradle.properties" | cut -d= -f2 | tr -d '[:space:]')"
+            if [ "$MOD_VERSION" != "${VERSION}" ]; then
+              echo "::error::$loader/gradle.properties says ${MOD_VERSION} but the release is ${VERSION}. Bump mod_version first."
+              exit 1
+            fi
+          done
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Forge
+        working-directory: forge
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Build Fabric
+        working-directory: fabric
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Package release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp "forge/build/libs/lifesteal-${VERSION}-forge.jar" out/
+          cp "fabric/build/libs/lifesteal-${VERSION}-fabric.jar" out/
+          (cd forge && zip -qr "../out/lifesteal-${VERSION}-forge-src.zip" . \
+            -x "build/*" -x ".gradle/*" -x "run/*")
+          (cd fabric && zip -qr "../out/lifesteal-${VERSION}-fabric-src.zip" . \
+            -x "build/*" -x ".gradle/*" -x "run/*")
+
+          : > release-notes.md
+          shopt -s nullglob
+          changelogs=(releases/CHANGELOG-"${VERSION}"-*.md)
+          if [ ${#changelogs[@]} -eq 0 ]; then
+            echo "See CHANGELOG.md for details." > release-notes.md
+            cp CHANGELOG.md "out/CHANGELOG-${VERSION}.md"
+          else
+            for f in "${changelogs[@]}"; do
+              cat "$f" >> release-notes.md
+              printf '\n\n---\n\n' >> release-notes.md
+              cp "$f" "out/$(basename "$f")"
+            done
+          fi
+          cat release-notes.md
+          ls -l out
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.prepare.outputs.version }}
+          name: Lifesteal Effect v${{ needs.prepare.outputs.version }}
+          body_path: release-notes.md
+          files: out/*
+          fail_on_unmatched_files: true
