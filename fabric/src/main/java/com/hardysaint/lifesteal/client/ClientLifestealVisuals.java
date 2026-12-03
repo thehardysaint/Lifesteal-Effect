@@ -1,10 +1,14 @@
 package com.hardysaint.lifesteal.client;
 
+import com.hardysaint.lifesteal.config.LifestealConfig;
+import net.minecraft.network.chat.Component;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Locale;
 
 /**
- * Client-side state for the lifesteal HUD overlay.
+ * Client-side state for the lifesteal HUD overlay (Fabric port).
  *
  * <p>Receives heal notifications from the server (via the
  * {@code lifesteal:heal} packet) and exposes the currently-active
@@ -19,10 +23,16 @@ public final class ClientLifestealVisuals {
         public final float healAmount;
         /** Wall-clock millis when this event was created. */
         public final long startMillis;
+        /**
+         * Pre-formatted "+N" label. Built once when the packet arrives so the
+         * render loop never allocates a String/Component per frame.
+         */
+        public final Component label;
 
-        HealEvent(float healAmount, long startMillis) {
+        HealEvent(float healAmount, long startMillis, Component label) {
             this.healAmount = healAmount;
             this.startMillis = startMillis;
+            this.label = label;
         }
 
         /** Milliseconds since this event was created. */
@@ -42,7 +52,8 @@ public final class ClientLifestealVisuals {
      * reports a lifesteal heal for this player.
      */
     public static void onLifestealHeal(float healAmount) {
-        ACTIVE.addLast(new HealEvent(healAmount, System.currentTimeMillis()));
+        Component label = Component.literal(formatHeal(healAmount));
+        ACTIVE.addLast(new HealEvent(healAmount, System.currentTimeMillis(), label));
         while (ACTIVE.size() > MAX_EVENTS) {
             ACTIVE.removeFirst();
         }
@@ -53,13 +64,19 @@ public final class ClientLifestealVisuals {
         return ACTIVE;
     }
 
-    /** True if at least one heal popup is still on screen. */
-    public static boolean hasActive() {
-        return !ACTIVE.isEmpty();
-    }
-
     /** Removes all active popups (used when toggling the overlay off). */
     public static void clear() {
         ACTIVE.clear();
+    }
+
+    /**
+     * Formats the heal for display. The decimal-vs-rounded choice is baked in
+     * when the heal arrives, so a config edit applies to the next hit.
+     */
+    private static String formatHeal(float hp) {
+        if (LifestealConfig.visualPopupShowDecimal()) {
+            return "+" + String.format(Locale.ROOT, "%.1f", hp);
+        }
+        return "+" + Math.round(hp);
     }
 }

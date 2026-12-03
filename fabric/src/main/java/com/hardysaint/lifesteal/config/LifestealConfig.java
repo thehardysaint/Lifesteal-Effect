@@ -19,10 +19,7 @@ import java.nio.file.Paths;
  * then restart the world/server (or run {@code /reload}) to apply changes.</p>
  *
  * <p>Every option carries the same name, default and semantics as the Forge
- * 1.2.1 build so config files are trivially portable between the two loaders.
- * The single exception is {@code visualOnlySelf}, which was a dead option in
- * Forge 1.2.1 (the packet was already sent only to the attacker, so the flag
- * did nothing); it is intentionally omitted here.</p>
+ * build so config files are trivially portable between the two loaders.</p>
  *
  * <p>All numeric ranges are intentionally generous; the editor is trusted
  * rather than enforcing hard bounds at load time.</p>
@@ -125,6 +122,10 @@ public final class LifestealConfig {
         return DATA.visualPopupShowDecimal;
     }
 
+    public static boolean visualOnlySelf() {
+        return DATA.visualOnlySelf;
+    }
+
     // --- config model ---
 
     /** How the amplifier maps onto the heal amount. */
@@ -168,8 +169,7 @@ public final class LifestealConfig {
         public boolean visualHeartBounceEnabled = true;
         public int visualHeartBounceDurationTicks = 10;
         public boolean visualPopupShowDecimal = false;
-        // NOTE: visualOnlySelf was a dead option in Forge 1.2.1 (the packet
-        // is already sent only to the attacker), so it is omitted here.
+        public boolean visualOnlySelf = true;
     }
 
     // --- IO ---
@@ -190,10 +190,7 @@ public final class LifestealConfig {
             String json = Files.readString(path);
             // The file uses a .json5 extension so JSON5 comments are allowed;
             // strip simple // line comments before parsing as strict JSON.
-            String stripped = json.lines()
-                    .map(LifestealConfig::stripLineComment)
-                    .reduce("", (a, b) -> a + "\n" + b);
-            Data loaded = GSON.fromJson(stripped, Data.class);
+            Data loaded = GSON.fromJson(stripLineComments(json), Data.class);
             if (loaded == null) {
                 return new Data();
             }
@@ -226,32 +223,52 @@ public final class LifestealConfig {
 
     private static String header() {
         return "// Lifesteal Effect configuration (Fabric). Restart the world/server or run /reload after editing.\n"
-                + "// All values are read server-side. Defaults mirror the Forge 1.2.1 build.\n"
-                + "// visualOnlySelf is intentionally omitted (dead option in Forge 1.2.1).\n\n";
+                + "// All values are read server-side. Defaults mirror the Forge build.\n\n";
     }
 
-    /** Strip a {@code // ...} line comment that is not inside a string literal. */
-    private static String stripLineComment(String line) {
+    /**
+     * Strip {@code // ...} comments that are not inside a string literal.
+     *
+     * <p>Single O(n) pass over the file: the previous implementation split the
+     * file into lines and rebuilt it with {@code reduce}, which copied the whole
+     * document once per line on every load.</p>
+     */
+    private static String stripLineComments(String json) {
+        StringBuilder out = new StringBuilder(json.length());
         boolean inString = false;
         boolean escape = false;
-        for (int i = 0; i < line.length(); i++) {
-            char c = line.charAt(i);
+        boolean inComment = false;
+        for (int i = 0; i < json.length(); i++) {
+            char c = json.charAt(i);
+            if (inComment) {
+                if (c == '\n') {
+                    inComment = false;
+                    out.append(c);
+                }
+                continue;
+            }
             if (escape) {
                 escape = false;
+                out.append(c);
                 continue;
             }
             if (c == '\\') {
                 escape = true;
+                out.append(c);
                 continue;
             }
             if (c == '"') {
                 inString = !inString;
+                out.append(c);
                 continue;
             }
-            if (!inString && c == '/' && i + 1 < line.length() && line.charAt(i + 1) == '/') {
-                return line.substring(0, i);
+            if (!inString && c == '/' && i + 1 < json.length() && json.charAt(i + 1) == '/') {
+                inComment = true;
+                i++;
+                continue;
             }
+            out.append(c);
         }
-        return line;
+        return out.toString();
     }
 }

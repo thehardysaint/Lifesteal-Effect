@@ -29,9 +29,9 @@ public final class LifestealMod implements ModInitializer {
         // Register the custom status effect (vanilla status effect registry).
         ModEffects.register();
 
-        // Register the server->client networking channel used for the HUD
-        // overlay. Done at init so it is ready before any damage event fires.
-        ModMessages.register();
+        // The server->client HUD-overlay channel needs no server-side
+        // registration: the receiver is registered client-side in
+        // LifestealClient via ModMessages#registerClientReceiver.
 
         // (Re)load the JSON config when the integrated/dedicated server is
         // starting, and again when the server is reloading (e.g. /reload).

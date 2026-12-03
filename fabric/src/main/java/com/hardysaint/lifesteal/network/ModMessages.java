@@ -1,11 +1,13 @@
 package com.hardysaint.lifesteal.network;
 
 import com.hardysaint.lifesteal.LifestealMod;
+import com.hardysaint.lifesteal.config.LifestealConfig;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -27,6 +29,9 @@ public final class ModMessages {
     /** Channel id: {@code lifesteal:heal}. */
     public static final ResourceLocation HEAL_PACKET_ID =
             new ResourceLocation(LifestealMod.MOD_ID, "heal");
+
+    /** How far (in blocks) other players see a lifesteal popup when {@code onlySelf} is false. */
+    private static final double BROADCAST_RADIUS = 32.0;
 
     private ModMessages() {
     }
@@ -53,18 +58,34 @@ public final class ModMessages {
     }
 
     /**
-     * Convenience: send a lifesteal-heal notification to the given player's
-     * client. Called server-side from the damage mixin.
+     * Notifies the clients that should show a lifesteal heal.
+     *
+     * <p>With {@code onlySelf} (default) the packet goes to the attacker only.
+     * With it disabled the attacker plus any player within {@value #BROADCAST_RADIUS}
+     * blocks in the same dimension receives it, so their own HUD shows the popup.
+     * This mirrors the Forge build's behaviour.</p>
      */
-    public static void sendHealTo(ServerPlayer player, float healAmount) {
+    public static void sendHealTo(ServerPlayer attacker, float healAmount) {
+        MinecraftServer server = attacker.server;
+        if (LifestealConfig.visualOnlySelf() || server == null) {
+            send(attacker, healAmount);
+            return;
+        }
+
+        double radiusSq = BROADCAST_RADIUS * BROADCAST_RADIUS;
+        for (ServerPlayer viewer : server.getPlayerList().getPlayers()) {
+            if (viewer != attacker
+                    && (viewer.level() != attacker.level() || viewer.distanceToSqr(attacker) > radiusSq)) {
+                continue;
+            }
+            send(viewer, healAmount);
+        }
+    }
+
+    /** Writes one heal payload to a single player's client. */
+    private static void send(ServerPlayer player, float healAmount) {
         FriendlyByteBuf buf = PacketByteBufs.create();
         buf.writeFloat(healAmount);
         ServerPlayNetworking.send(player, HEAL_PACKET_ID, buf);
-    }
-
-    /** No-op kept for symmetry with the Forge build; registration is client-side. */
-    public static void register() {
-        // Intentionally empty. The common entrypoint calls this for clarity;
-        // the actual receiver is registered client-side (registerClientReceiver).
     }
 }

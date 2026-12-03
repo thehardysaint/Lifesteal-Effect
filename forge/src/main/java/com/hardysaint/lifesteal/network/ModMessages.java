@@ -54,8 +54,11 @@ public final class ModMessages {
      * blocks in the same dimension receives it, so their own HUD shows the popup.</p>
      */
     public static void sendHealTo(ServerPlayer attacker, float healAmount) {
+        // The packet is an immutable record, so one instance can be encoded for
+        // every recipient instead of allocating one per viewer.
+        LifestealHealPacket packet = new LifestealHealPacket(healAmount);
         if (LifestealConfig.visualOnlySelf() || attacker.server == null) {
-            INSTANCE.send(PacketDistributor.PLAYER.with(() -> attacker), new LifestealHealPacket(healAmount));
+            INSTANCE.send(PacketDistributor.PLAYER.with(() -> attacker), packet);
             return;
         }
 
@@ -65,7 +68,7 @@ public final class ModMessages {
                     && (viewer.level() != attacker.level() || viewer.distanceToSqr(attacker) > radiusSq)) {
                 continue;
             }
-            INSTANCE.send(PacketDistributor.PLAYER.with(() -> viewer), new LifestealHealPacket(healAmount));
+            INSTANCE.send(PacketDistributor.PLAYER.with(() -> viewer), packet);
         }
     }
 }

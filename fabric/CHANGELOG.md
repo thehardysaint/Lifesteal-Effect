@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.0 (Fabric)
+
+### Fixed
+- **Startup crash.** The `actuallyHurt` injectors declared
+  `CallbackInfoReturnable<Boolean>` callbacks on a `void` method, so Mixin could
+  not apply them. Both now use `CallbackInfo`.
+- **Loader requirement.** Fabric API 0.92.12+1.20.1 needs Fabric Loader 0.16.10+;
+  the build declared 0.15.11 and `fabric.mod.json` asked for 0.15.0, so the game
+  refused to start. Both now require 0.16.10+.
+- Thrown items and fireballs are classified as projectiles, matching Forge.
+- Self-inflicted damage no longer triggers lifesteal.
+- The HUD event is kept until both the popup and the heart bounce finish.
+
+### Added
+- `visualOnlySelf` config option, with the same 32-block broadcast as Forge.
+
+### Changed
+- HUD overlay: one pass per frame, label formatted once on arrival (no
+  `String.format`/`Component` allocation per frame).
+- Config comment stripping is a single pass (was quadratic in file size).
+- The mixin no longer boxes a `Float` per damage event.
+
+### Toolchain
+- Fabric Loader 0.16.10, Fabric API 0.92.12+1.20.1, Loom 1.6.11, Gradle 8.8, JDK 17.
+
+---
+
 ## 1.2.1 (Fabric port)
 
 First **Fabric** release. Behaviour, config options and defaults mirror the

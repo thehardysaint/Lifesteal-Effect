@@ -132,3 +132,43 @@ repository; this source tree is the consolidated version for both loaders.
 ### Compatibility
 - Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.15.11 / Fabric API 0.92.12+1.20.1,
   Java 17. No gameplay balance changes.
+
+---
+
+## [1.3.0] — Forge & Fabric — 2026-12-03 (optimisation & fixes)
+
+First release published for both loaders at once. No gameplay balance changes.
+
+### Fixed
+- **Fabric: startup crash.** The `actuallyHurt` mixin declared a
+  `CallbackInfoReturnable<Boolean>` callback on a `void` method, so the injector
+  rejected it and the game failed to load the mod. Both injectors now use
+  `CallbackInfo`.
+- Fabric: the declared Fabric Loader version (0.15.11) was older than Fabric API
+  0.92.12 requires (0.16.10), so the game refused to start with "Incompatible
+  mods". The build and `fabric.mod.json` now require Loader 0.16.10+.
+- Fabric: thrown items (snowballs, eggs) and fireballs are now classified as
+  projectiles, matching Forge.
+- Fabric: self-inflicted damage no longer triggers lifesteal.
+- Both loaders: the HUD event is kept until both the popup and the heart bounce
+  finish, so a longer bounce is no longer cut short.
+
+### Added
+- Fabric: `visualOnlySelf` config option. With `false`, the popup is broadcast to
+  the attacker plus players within 32 blocks in the same dimension, matching the
+  Forge behaviour.
+
+### Changed
+- Fabric: HUD overlay is a single pass per frame with the label formatted once
+  when the heal arrives (previously `String.format` + `Component.literal` ran for
+  every active popup on every frame, and the queue was walked three times).
+- Fabric: config loading strips comments in one pass (was quadratic in file size).
+- Fabric: the mixin no longer boxes a `Float` per damage event.
+- Forge: broadcast heals reuse one packet instance per heal instead of one per
+  viewer.
+- Fabric: removed the empty `ModMessages.register()` no-op.
+- Both loaders: `mod_version` bumped to `1.3.0`.
+
+### Compatibility
+- Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API 0.92.12+1.20.1,
+  Java 17.
