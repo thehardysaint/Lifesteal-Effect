@@ -1,0 +1,97 @@
+# Changelog
+
+All notable changes to **Lifesteal Effect** are documented here. Versions are listed in chronological order (oldest first). The effect ID `lifesteal:lifesteal` is stable across all versions.
+
+Full per-version WYSIWYG changelogs (written from the actual jar contents) live in [`releases/`](releases/).
+
+---
+
+## [1.0.0] — Forge — 2026-11-30 (initial release)
+
+### Added
+- Lifesteal status effect (`lifesteal:lifesteal`) with flat healing: `amplifier + 1` HP per hit.
+- 4 classes: `LifestealMod`, `LifestealEffect`, `ModEffects`, `LifestealEvents`.
+- Forge `LivingHurtEvent` handler that calls `entity.heal()` on the attacker.
+- Display name "Lifesteal" (renamed in 1.1.0).
+
+### Known limitations
+- No configuration, no client code, no networking, no source/target filtering, no caps.
+
+---
+
+## [1.1.0] — Forge — 2026-12-01 (config & polish)
+
+### Added
+- **Config system** — `LifestealConfig` with `ForgeConfigSpec` + `HealMode` enum.
+- **13 config options:** `enabled`, `healMode` (`FLAT`/`LINEAR`), `healPercentageOfDamage`, `maxHealPerHit`, `amplifierCap`, `minDamageToTrigger`, `allowProjectile`, `allowIndirect`, `blacklistBosses`, `blacklistPlayers`, `respectMaxHealth`, `healBaseAmount`, `healPerAmplifier`.
+- Mod icon (`icon.png`).
+
+### Changed
+- Display name → "Lifesteal Effect".
+- 6 classes (adds `config/` package).
+
+---
+
+## [1.2.0] — Forge — 2026-12-01 (heart-bounce visual)
+
+### Added
+- **Cosmetic heart bounce** via a hidden `Regeneration` effect on the attacker.
+- Optional **Absorption** effect (gold hearts).
+- **6 new `[visual]` config options:** `visualRegenEnabled`, `visualRegenDuration`, `visualRegenAmplifier`, `visualRegenParticles`, `visualAbsorptionEnabled`, `visualAbsorptionAmount`. Total: 19 options.
+
+### Known issues (fixed in 1.2.1)
+- The hidden Regeneration effect left a stray potion icon in the inventory HUD.
+
+---
+
+## [1.2.1] — Forge — 2026-12-01 (pure HUD hotfix)
+
+### Added
+- **Client package** (`client/`): `LifestealOverlay` (HUD renderer) + `ClientLifestealVisuals` (visual state).
+- **Network package** (`network/`): `ModMessages` (SimpleChannel), `LifestealHealPacket` (S2C packet), `ClientProxy` (client-side packet handler).
+- **Pure HUD overlay** — bouncing heart sprite + "+N" HP popup at the top-right of the health bar, driven by a server→client packet. No potion effect applied.
+- **7 new overlay config options:** `overlayEnabled`, `popupColor`, `popupDurationTicks`, `popupRisePixels`, `heartBounceEnabled`, `heartBounceDurationTicks`, `popupShowDecimal`.
+- `onlySelf` option (dead — the packet was always sent only to the attacker via `PacketDistributor.PLAYER`).
+
+### Removed
+- Hidden Regeneration effect and Absorption effect (and their 6 `[visual]` config options).
+
+### Changed
+- 12 classes (adds `client/` and `network/` packages). 18 total config options.
+
+### Fixed
+- Stray potion icon in inventory HUD (replaced with pure screen-draw overlay).
+
+---
+
+## [1.2.1] — Fabric — 2026-12-02 (first Fabric port)
+
+### Added
+- **Fabric 1.20.1 port** with full feature parity to Forge 1.2.1.
+- **Mixin-based damage hook** — `LivingEntityMixin` injects `LivingEntity#actuallyHurt` at HEAD (capture pre-health) and TAIL (compute actual HP lost), replacing Forge's `LivingHurtEvent`.
+- **Gson JSON config** (`config/lifesteal.json5`) with `//` comment support, replacing `ForgeConfigSpec`.
+- **Fabric networking** — `ServerPlayNetworking` / `ClientPlayNetworking` replacing Forge `SimpleChannel`.
+- **HUD overlay** via `HudRenderCallback` replacing Forge `IGuiOverlay`.
+- `LifestealClient` entrypoint for client-side registration.
+- 14 classes total.
+
+### Changed
+- 17 config options — identical to Forge 1.2.1 minus the no-op `onlySelf` (intentionally dropped).
+- Healing and filtering logic is byte-for-byte equivalent to Forge 1.2.1; only the platform integration differs.
+
+### Removed
+- `onlySelf` config option (was a no-op in Forge; not carried over).
+
+---
+
+## Loader naming convention
+
+All release JARs follow `lifesteal-<version>-<loader>.jar`:
+
+- `lifesteal-1.0.0-forge.jar`
+- `lifesteal-1.1.0-forge.jar`
+- `lifesteal-1.2.0-forge.jar`
+- `lifesteal-1.2.1-forge.jar`
+- `lifesteal-1.2.1-fabric.jar`
+
+Source zips follow `lifesteal-<version>-<loader>-src.zip`. Version 1.0.0 has no source archive (predates git history).
