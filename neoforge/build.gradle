@@ -1,0 +1,67 @@
+buildscript {
+    repositories {
+        maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
+        maven { name = 'Sponge'; url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath "net.neoforged.gradle:userdev:${neogradle_version}"
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'net.neoforged.gradle.userdev'
+apply plugin: 'eclipse'
+apply plugin: 'idea'
+
+version = mod_version
+group = 'com.hardysaint.lifesteal'
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // NeoForge 1.20.1 is published under the Forge artifact name.
+    implementation "net.neoforged:forge:${minecraft_version}-${neo_version}"
+}
+
+processResources {
+    def replaceProperties = [
+            minecraft_version: minecraft_version,
+            neo_version      : neo_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+jar {
+    // Predictable release artifact name shared with the Forge/Fabric build
+    // convention: lifesteal-<version>-<loader>.jar
+    archiveFileName = "lifesteal-${mod_version}-neoforge.jar"
+
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : 'hardysaint',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'hardysaint',
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}

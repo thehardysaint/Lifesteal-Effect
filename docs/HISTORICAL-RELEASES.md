@@ -8,6 +8,12 @@ The files themselves are committed under [`historical/1.20.1/`](../historical/1.
 that the repository is self-contained: the release workflow publishes them byte-for-byte
 unchanged, and they can be re-verified at any time.
 
+> **Where to download them today.** Since 1.3.1 the release pages only attach the
+> loader jars. The original source archives and changelogs are also copied, unchanged,
+> into the per-version folders under [`releases/`](../releases) — for example
+> [`releases/v1.2.1/`](../releases/v1.2.1) — which is where the release pages link to.
+> `historical/` remains the provenance archive for those bytes.
+
 ## Scope
 
 - Supported game version: **Minecraft 1.20.1**

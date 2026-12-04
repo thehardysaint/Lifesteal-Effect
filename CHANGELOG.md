@@ -2,7 +2,12 @@
 
 All notable changes to **Lifesteal Effect** are documented here. Versions are listed in chronological order (oldest first). The effect ID `lifesteal:lifesteal` is stable across all versions.
 
-Full per-version WYSIWYG changelogs (written from the actual jar contents) live in [`releases/`](releases/).
+Per-loader changelog copies (`forge/CHANGELOG.md`, `fabric/CHANGELOG.md`) were folded into
+this file and into the combined per-release changelogs, so there is one source of truth.
+
+Full per-version WYSIWYG changelogs (written from the actual jar contents) live in [`releases/`](releases/), one combined file per release (`releases/v<version>/CHANGELOG.md`). The same file is shown on each release page, and the source archives for that version sit beside it.
+
+Version numbering: patch releases count up to `.9` and then roll the minor version — `1.3.1 → … → 1.3.9 → 1.4.0 → 1.4.1 → …`. There is no `1.3.10`.
 
 ---
 
@@ -172,3 +177,36 @@ First release published for both loaders at once. No gameplay balance changes.
 ### Compatibility
 - Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API 0.92.12+1.20.1,
   Java 17.
+
+---
+
+## [1.3.1] — Forge + Fabric + NeoForge — 2026-12-04 (NeoForge support)
+
+First release available for three loaders. No gameplay balance changes.
+
+### Added
+- **NeoForge 1.20.1 support** (`neoforge/`, built against NeoForge `47.1.106`).
+  NeoForge 1.20.1 keeps the `net.minecraftforge` package space and registers
+  itself under the mod id `forge`, so the NeoForge build shares the Forge
+  damage hook, filtering and overlay code with full feature parity.
+- `releases/v<version>/` folders: every release keeps its combined changelog and
+  its per-loader source archives in the repository, and each release page links
+  to the folder. Release pages now carry only the loader jars.
+
+### Changed
+- `release.yml` builds and publishes Forge, Fabric and NeoForge jars and refuses
+  to publish when a loader's `mod_version` or the per-version changelog is
+  missing. `build.yml` builds all three loaders.
+- Release notes are combined (one changelog for all loaders) and follow a fixed
+  professional layout: a short note at the top, then What's New, Features,
+  Requirements, Install, Usage, Technical Notes and Feedback, ending with a link
+  to the release folder.
+- `README.md` documents NeoForge, the corrected config option count (21), the
+  release-archive layout and the versioning scheme; the healing-mode description
+  now matches the code (`FLAT` heals the amplifier value, `LINEAR` scales).
+- `CONTRIBUTING.md` covers the third loader.
+- Both existing loaders: `mod_version` bumped to `1.3.1`.
+
+### Compatibility
+- Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API
+  0.92.12+1.20.1, NeoForge 47.1.106+, Java 17.

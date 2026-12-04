@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        loader: [ forge, fabric ]
+        loader: [ forge, fabric, neoforge ]
 
     steps:
       - name: Checkout
