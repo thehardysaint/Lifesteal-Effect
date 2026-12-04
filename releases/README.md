@@ -16,6 +16,12 @@ Each version folder contains:
 Compiled jars are **not** stored here — download them from the
 [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
 
+Release pages only carry the loader jars, and from **1.3.1** on each page ends
+with a direct link to its folder here. The 1.0.0–1.3.0 pages are archival: their
+notes are kept exactly as published (including their own description of the
+source archive that used to be attached), so the folder named after the version
+is where those files now live.
+
 ## Index
 
 | Version | Changelog | Source archives |
