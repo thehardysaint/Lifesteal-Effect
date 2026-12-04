@@ -32,6 +32,7 @@ is where those files now live.
 | 1.2.1 | [CHANGELOG.md](v1.2.1/CHANGELOG.md) | `forge`, `fabric` |
 | 1.3.0 | [CHANGELOG.md](v1.3.0/CHANGELOG.md) | `forge`, `fabric` |
 | 1.3.1 | [CHANGELOG.md](v1.3.1/CHANGELOG.md) | `forge`, `fabric`, `neoforge` |
+| 1.3.2 | [CHANGELOG.md](v1.3.2/CHANGELOG.md) | `forge`, `fabric`, `neoforge` |
 
 The 1.0.0–1.2.1 archives are the original files recovered from the author's
 archive and are also kept, unchanged, under [`historical/`](../historical) — see

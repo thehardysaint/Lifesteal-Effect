@@ -53,6 +53,10 @@ jar {
     // convention: lifesteal-<version>-<loader>.jar
     archiveFileName = "lifesteal-${mod_version}-neoforge.jar"
 
+    // Ship the license inside the jar, exactly like the Fabric build does, so
+    // every loader's artifact carries the All Rights Reserved terms.
+    from("../LICENSE.md")
+
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,

@@ -27,22 +27,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * {@link CallbackInfo} (not {@code CallbackInfoReturnable} — that only applies to
  * {@code hurt}, which returns {@code boolean}).</p>
  *
- * <p>A {@link ThreadLocal} holds the HEAD snapshot so the two injections share
- * state without fields on the target instance (which would be shared across
- * recursive calls). The snapshot is a one-element {@code float[]} reused per
- * thread so no {@code Float} is boxed on every damage event.</p>
+ * <p>The HEAD snapshot lives in a {@link Unique} field on the target instance,
+ * so nested damage resolution can never clobber it: a shared per-thread slot
+ * would be overwritten if {@code actuallyHurt} on entity A ended up damaging
+ * entity B (death drops, modded damage-on-death hooks, …) before A's TAIL ran.
+ * The field is a primitive {@code float}, so no boxing happens per hit.</p>
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
-    /** Sentinel meaning "no snapshot captured". */
+    /** Health of this entity at the HEAD of {@code actuallyHurt}; negative = no snapshot. */
     @Unique
-    private static final float LIFESTEAL_NO_SNAPSHOT = -1.0F;
-
-    /** Per-thread snapshot holder: {@code float[0]} = health before the hit. */
-    @Unique
-    private static final ThreadLocal<float[]> LIFESTEAL_HEALTH_BEFORE =
-            ThreadLocal.withInitial(() -> new float[]{LIFESTEAL_NO_SNAPSHOT});
+    private float lifesteal$healthBefore = -1.0F;
 
     /**
      * Capture health at the head of {@code actuallyHurt}. The TAIL handler only
@@ -51,8 +47,7 @@ public abstract class LivingEntityMixin {
      */
     @Inject(method = "actuallyHurt", at = @At("HEAD"))
     private void lifesteal$captureHealthBefore(DamageSource source, float amount, CallbackInfo ci) {
-        LivingEntity self = (LivingEntity) (Object) this;
-        LIFESTEAL_HEALTH_BEFORE.get()[0] = self.getHealth();
+        lifesteal$healthBefore = ((LivingEntity) (Object) this).getHealth();
     }
 
     /**
@@ -62,9 +57,8 @@ public abstract class LivingEntityMixin {
      */
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
     private void lifesteal$afterHurt(DamageSource source, float amount, CallbackInfo ci) {
-        float[] slot = LIFESTEAL_HEALTH_BEFORE.get();
-        float before = slot[0];
-        slot[0] = LIFESTEAL_NO_SNAPSHOT;
+        float before = lifesteal$healthBefore;
+        lifesteal$healthBefore = -1.0F;
         if (before < 0.0F) {
             return;
         }

@@ -210,3 +210,51 @@ First release available for three loaders. No gameplay balance changes.
 ### Compatibility
 - Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API
   0.92.12+1.20.1, NeoForge 47.1.106+, Java 17.
+
+---
+
+## [1.3.2] — Forge + Fabric + NeoForge — 2026-12-04 (loader parity)
+
+A parity release: the three builds now use one config vocabulary and one set of
+value ranges. No gameplay balance changes.
+
+### Fixed
+- **Fabric: config key names differed from the TOML builds.** Fabric wrote
+  `visualOverlayEnabled`, `visualPopupColor`, … while all documentation used the
+  Forge names (`overlayEnabled`, `popupColor`, …). Fabric now reads and writes
+  the canonical names; files from 1.2.1–1.3.1 are still read, with the
+  `visual…` keys renamed on load.
+- **Fabric: no range clamping.** Forge and NeoForge enforce
+  `ForgeConfigSpec#defineInRange`; Fabric accepted anything, so
+  `healPercentageOfDamage = 3.5` meant 3.5 on Fabric and 1.0 on Forge. Fabric
+  now applies the identical bounds and logs each correction.
+- **Fabric: a hex `popupColor` wiped the config.** `0xFF0000` is valid TOML but
+  not JSON, so the file failed to parse and every option silently reverted to
+  its default. Hex literals are now expanded before parsing.
+- **Fabric: an unreadable config was overwritten.** The original is now kept as
+  `config/lifesteal.json5.broken` next to the regenerated defaults.
+- **Fabric: nested damage could corrupt the heal amount.** The mixin stored the
+  pre-hit health in one per-thread slot; it is now a per-instance field.
+- **Forge and NeoForge jars omitted `LICENSE.md`**, which the Fabric jar already
+  shipped. All three jars now include it.
+- **Fabric overlay guard order** now matches Forge: queued popups are cleared
+  whenever the overlay is disabled, not only while a player entity exists.
+
+### Changed
+- `fabric/README.md` rewritten — it still described the 1.2.1 build, listed a
+  jar filename that no longer exists, required Fabric Loader 0.15.0 and claimed
+  `onlySelf` was unsupported.
+- The root `README.md` configuration section documents that all three loaders
+  accept the same option names and ranges, including the Fabric key migration.
+- `mod_version` bumped to `1.3.2` in all three modules.
+
+### Verification
+- Forge and NeoForge jars compare byte-identical at the bytecode level
+  (`javap -c`); the only difference is `META-INF/mods.toml`.
+- The Fabric config loader was exercised directly: legacy keys, hex colours,
+  out-of-range values, a missing file and a corrupt file.
+
+### Compatibility
+- Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API
+  0.92.12+1.20.1, NeoForge 47.1.106+, Java 17. Existing 1.3.1 config files keep
+  working on all three loaders.

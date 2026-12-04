@@ -49,13 +49,8 @@ public final class LifestealOverlay {
      * @param tickCounter partial-tick progress for interpolation.
      */
     public static void render(GuiGraphics graphics, float tickCounter) {
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer player = mc.player;
-        if (player == null || mc.gui == null) {
-            return;
-        }
-
         Deque<ClientLifestealVisuals.HealEvent> active = ClientLifestealVisuals.active();
+
         if (!LifestealConfig.visualOverlayEnabled()) {
             if (!active.isEmpty()) {
                 ClientLifestealVisuals.clear();
@@ -63,6 +58,12 @@ public final class LifestealOverlay {
             return;
         }
         if (active.isEmpty()) {
+            return;
+        }
+
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null) {
             return;
         }
 

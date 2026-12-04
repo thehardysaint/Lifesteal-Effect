@@ -61,6 +61,7 @@ All released versions, in chronological order.
 | 5 | 2026-12-02 | **1.2.1** | Fabric | First Fabric port — mixin damage hook, parity with Forge 1.2.1 |
 | 6 | 2026-12-03 | **1.3.0** | Forge, Fabric | Fabric startup crash + loader pin fixed, optimisation pass |
 | 7 | 2026-12-04 | **1.3.1** | Forge, Fabric, NeoForge | **NeoForge 1.20.1 added**, unified release pipeline |
+| 8 | 2026-12-04 | **1.3.2** | Forge, Fabric, NeoForge | Loader parity pass — one config vocabulary and one set of value ranges |
 
 Per-version changelogs live in [`releases/`](releases/), one combined file per release; the master changelog is [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -146,6 +147,8 @@ Config files are generated on first launch and are read server-side, so on a ded
 | `sources` | `allowProjectile`, `allowIndirect`, `blacklistBosses`, `blacklistPlayers` |
 | `limits` | `respectMaxHealth` |
 | `visual` | `overlayEnabled`, `popupColor`, `popupDurationTicks`, `popupRisePixels`, `heartBounceEnabled`, `heartBounceDurationTicks`, `popupShowDecimal`, `onlySelf` |
+
+All three builds use the **same option names, defaults and ranges** — only the file format differs: Forge/NeoForge nest the keys under the five TOML tables above, Fabric's `lifesteal.json5` is a flat JSON object with identical key names. Values outside a range are clamped to it (with a log warning) on every loader, so a bad edit cannot silently change gameplay differently per platform. Fabric still reads the `visual…`-prefixed key names written by the 1.2.1–1.3.1 builds and migrates them on load.
 
 Restart the world (or the server) after editing. Every option is documented in the generated file itself.
 
