@@ -82,7 +82,7 @@ java {
 // lifesteal-<version>-<loader>.jar. Loom's remap tasks produce the published
 // artifacts, so the names are set there rather than on the intermediate jar.
 tasks.named('remapJar') {
-    archiveFileName = "lifesteal-${project.mod_version}-fabric.jar"
+    archiveFileName = "lifesteal-${project.mod_version}-fabric-${project.minecraft_version}.jar"
 }
 
 tasks.named('remapSourcesJar') {

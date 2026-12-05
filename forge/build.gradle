@@ -74,7 +74,7 @@ processResources {
 jar {
     // Predictable release artifact name shared with the Fabric build convention:
     // lifesteal-<version>-<loader>.jar
-    archiveFileName = "lifesteal-${mod_version}-forge.jar"
+    archiveFileName = "lifesteal-${mod_version}-forge-${minecraft_version}.jar"
 
     // Ship the license inside the jar, exactly like the Fabric build does, so
     // every loader's artifact carries the All Rights Reserved terms.

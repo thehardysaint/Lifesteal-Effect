@@ -16,7 +16,7 @@ The effect finally travels back in time. v1.3.3 adds **Minecraft 1.12.2 (Forge)*
 
 ## Changed
 
-*   Release assets now carry the game version where it differs from 1.20.1: `lifesteal-1.3.3-forge-1.12.2.jar`, `lifesteal-1.3.3-forge-1.16.5.jar`, `lifesteal-1.3.3-fabric-1.16.5.jar`. The 1.20.1 jars keep their existing names (`lifesteal-1.3.3-forge.jar`, `-fabric.jar`, `-neoforge.jar`) so old links and scripts keep working.
+*   Every release asset now carries its game version, so a jar on the release page can never be mistaken for another Minecraft version: `lifesteal-<version>-<loader>-<mc>.jar`. The 1.20.1 jars that used to be named without one (`lifesteal-1.3.3-forge-1.20.1.jar`, `-fabric.jar`, `-neoforge.jar`) were republished as `lifesteal-1.3.3-forge-1.20.1.jar`, `-fabric-1.20.1.jar` and `-neoforge-1.20.1.jar`.
 *   CI builds all six module/loader/Minecraft-version combinations, each with the JDK its toolchain needs (8 for the older Forge toolchains, 17 for the modern ones).
 *   `mod_version` bumped to `1.3.3` in all six modules.
 
@@ -51,9 +51,9 @@ Pick the **one** jar that matches both your game version and your loader. They a
     *   1.12.2 Forge → `lifesteal-1.3.3-forge-1.12.2.jar`
     *   1.16.5 Forge → `lifesteal-1.3.3-forge-1.16.5.jar`
     *   1.16.5 Fabric → `lifesteal-1.3.3-fabric-1.16.5.jar`
-    *   1.20.1 Forge → `lifesteal-1.3.3-forge.jar`
-    *   1.20.1 Fabric → `lifesteal-1.3.3-fabric.jar`
-    *   1.20.1 NeoForge → `lifesteal-1.3.3-neoforge.jar`
+    *   1.20.1 Forge → `lifesteal-1.3.3-forge-1.20.1.jar`
+    *   1.20.1 Fabric → `lifesteal-1.3.3-fabric-1.20.1.jar`
+    *   1.20.1 NeoForge → `lifesteal-1.3.3-neoforge-1.20.1.jar`
 3.  Place it in your `mods/` folder.
 4.  Launch the game.
 

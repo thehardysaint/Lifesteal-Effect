@@ -36,7 +36,7 @@ Available for **Forge** on Minecraft **1.12.2** and **1.16.5**, and for **Forge*
 |:---|:---|:---|
 | [1.12.2 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge-1.12.2.jar) | | |
 | [1.16.5 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge-1.16.5.jar) | [1.16.5 Fabric](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-fabric-1.16.5.jar) | |
-| [1.20.1 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge.jar) | [1.20.1 Fabric](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-fabric.jar) | [1.20.1 NeoForge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-neoforge.jar) |
+| [1.20.1 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge-1.20.1.jar) | [1.20.1 Fabric](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-fabric-1.20.1.jar) | [1.20.1 NeoForge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-neoforge-1.20.1.jar) |
 
 Those are the current release (**1.3.3**); each link goes straight to the jar on the release page. Pick the row for your Minecraft version and the column for your loader — install exactly one jar. Older versions are listed on the [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
 
@@ -53,9 +53,9 @@ Pick the **one** jar that matches the loader you launch with. They are the same 
 | 1.12.2 | Forge | `lifesteal-<version>-forge-1.12.2.jar` |
 | 1.16.5 | Forge | `lifesteal-<version>-forge-1.16.5.jar` |
 | 1.16.5 | Fabric | `lifesteal-<version>-fabric-1.16.5.jar` |
-| 1.20.1 | Forge | `lifesteal-<version>-forge.jar` |
-| 1.20.1 | Fabric | `lifesteal-<version>-fabric.jar` |
-| 1.20.1 | NeoForge | `lifesteal-<version>-neoforge.jar` |
+| 1.20.1 | Forge | `lifesteal-<version>-forge-1.20.1.jar` |
+| 1.20.1 | Fabric | `lifesteal-<version>-fabric-1.20.1.jar` |
+| 1.20.1 | NeoForge | `lifesteal-<version>-neoforge-1.20.1.jar` |
 
 Source archives per version live in [`releases/`](releases/) (see [`releases/README.md`](releases/README.md)); they are deliberately not attached to the release pages.
 
