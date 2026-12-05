@@ -258,3 +258,41 @@ value ranges. No gameplay balance changes.
 - Minecraft 1.20.1, Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API
   0.92.12+1.20.1, NeoForge 47.1.106+, Java 17. Existing 1.3.1 config files keep
   working on all three loaders.
+
+---
+
+## [1.3.3] — Forge 1.12.2, Forge + Fabric 1.16.5, Forge + Fabric + NeoForge 1.20.1 — 2026-12-05 (multi-version support)
+
+### Added
+- **Minecraft 1.12.2 (Forge)** — new `forge-1.12.2/` module. The effect is a
+  `Potion` registered from `RegistryEvent.Register<Potion>`, healing runs from
+  `LivingDamageEvent` at `LOWEST`, the HUD overlay draws from
+  `RenderGameOverlayEvent.Post`, and the heal notification travels over a
+  `SimpleNetworkWrapper` channel. Config: `config/lifesteal.cfg` with the same
+  `general` / `healing` / `sources` / `limits` / `visual` categories.
+- **Minecraft 1.16.5 (Forge)** — new `forge-1.16.5/` module on ForgeGradle 5.1,
+  Forge 36.2.39, Java 8. `ForgeRegistries.POTIONS` registration, the same
+  `LivingDamageEvent` pipeline and the same TOML config keys as 1.20.1.
+- **Minecraft 1.16.5 (Fabric)** — new `fabric-1.16.5/` module on Loom 1.6 with
+  `--release 8`. Same `actuallyHurt` mixin hook as the 1.20.1 Fabric build and
+  the same `config/lifesteal.json5` keys, clamping and legacy-key migration.
+
+### Changed
+- Release artifacts now carry the game version where it is not 1.20.1:
+  `lifesteal-<version>-forge-1.12.2.jar`, `-forge-1.16.5.jar`,
+  `-fabric-1.16.5.jar`. The 1.20.1 jar names are unchanged.
+- CI builds all six module/loader/game-version combinations, each with the JDK
+  its toolchain requires (8 for ForgeGradle 2.3/5, 17 for the modern Gradle).
+- `mod_version` bumped to `1.3.3` in all six modules.
+
+### Compatibility
+- Minecraft 1.12.2 (Forge 14.23.5.2847+, Java 8), 1.16.5 (Forge 36.2.39+,
+  Fabric Loader 0.14.0+ / Fabric API 0.42.0+1.16, Java 8) and 1.20.1
+  (Forge 47.4.27+, Fabric Loader 0.16.10+ / Fabric API 0.92.12+1.20.1,
+  NeoForge 47.1.106+, Java 17).
+
+### Notes
+- 1.12.2 has no per-effect icon files, so that build uses a vanilla effect
+  atlas cell instead of the custom 1.20.1 sprite. Behaviour is unaffected.
+- 1.12.2 reads its config once at startup; every other build reloads on
+  world/server start.

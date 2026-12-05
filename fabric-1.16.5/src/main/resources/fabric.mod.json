@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "lifesteal",
+  "version": "${version}",
+  "name": "Lifesteal Effect",
+  "description": "Adds a lightweight, configurable Lifesteal status effect for Minecraft 1.16.5 (Fabric). When a player with the Lifesteal Effect deals positive damage to a living entity, the player is healed by a configurable amount based on the effect's amplifier. Supports melee attacks and player-owned projectiles. All gameplay values are tunable through the JSON config file.",
+  "authors": [
+    "hardysaint"
+  ],
+  "contact": {
+    "homepage": "https://github.com/thehardysaint/Lifesteal-Effect",
+    "sources": "https://github.com/thehardysaint/Lifesteal-Effect"
+  },
+  "license": "All Rights Reserved",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.hardysaint.lifesteal.LifestealMod"
+    ],
+    "client": [
+      "com.hardysaint.lifesteal.client.LifestealClient"
+    ]
+  },
+  "mixins": [
+    "lifesteal.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "fabric-api": ">=0.42.0",
+    "minecraft": "~1.16.5",
+    "java": ">=8"
+  }
+}

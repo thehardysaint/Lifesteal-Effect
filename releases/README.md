@@ -9,9 +9,7 @@ Each version folder contains:
 | File | What it is |
 |:---|:---|
 | `CHANGELOG.md` | The combined changelog for that release — the same text the GitHub release page shows, plus the link at the end of the page points back here. |
-| `lifesteal-<version>-forge-src.zip` | The complete Forge project (source, build script, Gradle wrapper) at that version, ready to `./gradlew build`. |
-| `lifesteal-<version>-fabric-src.zip` | Same, for the Fabric project. |
-| `lifesteal-<version>-neoforge-src.zip` | Same, for the NeoForge project (1.3.1 and later). |
+| `lifesteal-<version>-<loader>-<mc>-src.zip` | The complete project (source, build script, Gradle wrapper) for that loader and Minecraft version, ready to `./gradlew build`. Up to 1.3.2 the name omits `<mc>` because only 1.20.1 was supported. |
 
 Compiled jars are **not** stored here — download them from the
 [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
@@ -33,6 +31,7 @@ is where those files now live.
 | 1.3.0 | [CHANGELOG.md](v1.3.0/CHANGELOG.md) | `forge`, `fabric` |
 | 1.3.1 | [CHANGELOG.md](v1.3.1/CHANGELOG.md) | `forge`, `fabric`, `neoforge` |
 | 1.3.2 | [CHANGELOG.md](v1.3.2/CHANGELOG.md) | `forge`, `fabric`, `neoforge` |
+| 1.3.3 | [CHANGELOG.md](v1.3.3/CHANGELOG.md) | `forge` (1.12.2, 1.20.1), `fabric` (1.16.5, 1.20.1), `neoforge` (1.20.1) |
 
 The 1.0.0–1.2.1 archives are the original files recovered from the author's
 archive and are also kept, unchanged, under [`historical/`](../historical) — see

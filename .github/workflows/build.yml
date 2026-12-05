@@ -17,44 +17,60 @@ permissions:
 
 jobs:
   build:
-    name: Build (${{ matrix.loader }})
+    name: Build (${{ matrix.module }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        loader: [ forge, fabric, neoforge ]
+        include:
+          # Minecraft 1.20.1 — Java 17
+          - module: forge
+            java: '17'
+          - module: fabric
+            java: '17'
+          - module: neoforge
+            java: '17'
+          # Minecraft 1.16.5 — Forge 36 runs on Java 8; Fabric's Loom needs a
+          # modern JVM to run but targets Java 8 bytecode.
+          - module: forge-1.16.5
+            java: '8'
+          - module: fabric-1.16.5
+            java: '17'
+          # Minecraft 1.12.2 — Java 8, ForgeGradle 2.3
+          - module: forge-1.12.2
+            java: '8'
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up JDK 17
+      - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: ${{ matrix.java }}
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
       - name: Grant execute permission for gradlew
-        run: chmod +x ${{ matrix.loader }}/gradlew
+        run: chmod +x ${{ matrix.module }}/gradlew
 
-      - name: Build ${{ matrix.loader }}
-        working-directory: ${{ matrix.loader }}
+      - name: Build ${{ matrix.module }}
+        working-directory: ${{ matrix.module }}
         run: ./gradlew build --no-daemon --stacktrace
 
-      - name: Upload ${{ matrix.loader }} jar
+      - name: Upload ${{ matrix.module }} jar
         uses: actions/upload-artifact@v7
         with:
-          name: lifesteal-${{ matrix.loader }}
-          path: ${{ matrix.loader }}/build/libs/*.jar
+          name: lifesteal-${{ matrix.module }}
+          path: ${{ matrix.module }}/build/libs/*.jar
           if-no-files-found: error
 
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-reports-${{ matrix.loader }}
-          path: ${{ matrix.loader }}/build/reports/
+          name: test-reports-${{ matrix.module }}
+          path: ${{ matrix.module }}/build/reports/
           if-no-files-found: ignore
