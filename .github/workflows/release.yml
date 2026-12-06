@@ -125,7 +125,7 @@ jobs:
           ls -l out
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ needs.prepare.outputs.version }}
           name: Lifesteal Effect v${{ needs.prepare.outputs.version }}
@@ -240,7 +240,7 @@ jobs:
           cp "releases/v${VERSION}/CHANGELOG.md" release-notes.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ needs.prepare.outputs.version }}
           name: Lifesteal Effect v${{ needs.prepare.outputs.version }}
