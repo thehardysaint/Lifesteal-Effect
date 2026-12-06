@@ -91,15 +91,15 @@ Version numbering: patch releases count up to `.9` and then roll the minor versi
 
 ## Loader naming convention
 
-All release JARs follow `lifesteal-<version>-<loader>.jar`:
+All release JARs follow `lifesteal-<version>-<loader>-<mc>.jar`:
 
-- `lifesteal-1.0.0-forge.jar`
-- `lifesteal-1.1.0-forge.jar`
-- `lifesteal-1.2.0-forge.jar`
-- `lifesteal-1.2.1-forge.jar`
-- `lifesteal-1.2.1-fabric.jar`
+- `lifesteal-1.0.0-forge-1.20.1.jar`
+- `lifesteal-1.1.0-forge-1.20.1.jar`
+- `lifesteal-1.2.0-forge-1.20.1.jar`
+- `lifesteal-1.2.1-forge-1.20.1.jar`
+- `lifesteal-1.2.1-fabric-1.20.1.jar`
 
-Source zips follow `lifesteal-<version>-<loader>-src.zip`.
+Source zips follow `lifesteal-<version>-<loader>-<mc>-src.zip`.
 
 ---
 
