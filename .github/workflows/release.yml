@@ -236,13 +236,8 @@ jobs:
           # Release pages carry only the loader jars.
           rm -f out/*-sources.jar
           ls -l out
-          {
-            cat "releases/v${VERSION}/CHANGELOG.md"
-            echo ""
-            echo "---"
-            echo ""
-            echo "📄 **Full changelog and source archives:** https://github.com/${GITHUB_REPOSITORY}/tree/main/releases/v${VERSION}"
-          } > release-notes.md
+          # The changelog already ends with links to its folder and the sources.
+          cp "releases/v${VERSION}/CHANGELOG.md" release-notes.md
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
