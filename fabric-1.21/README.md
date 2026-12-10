@@ -22,6 +22,9 @@ the full feature list, version history and FAQ.
 | Fabric API    | 0.102.0+1.21 (any 0.102.x for 1.21)   |
 | Java          | 21                                    |
 
+This jar loads on Minecraft 1.21 only. For 1.21.1 use the separate
+`lifesteal-<version>-fabric-1.21.1.jar` build.
+
 ## Install
 
 1. Install **Fabric Loader** 0.16.10+ for Minecraft 1.21.

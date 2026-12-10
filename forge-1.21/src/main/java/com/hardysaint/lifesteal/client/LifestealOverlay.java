@@ -64,9 +64,18 @@ public final class LifestealOverlay {
      */
     private static void installLayer() {
         try {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc == null || mc.gui == null) {
+                LOGGER.warn("The game window is not ready; the lifesteal HUD layer was not installed.");
+                return;
+            }
             Field layersField = Gui.class.getDeclaredField("layers");
             layersField.setAccessible(true);
-            LayeredDraw layers = (LayeredDraw) layersField.get(Minecraft.getInstance().gui);
+            LayeredDraw layers = (LayeredDraw) layersField.get(mc.gui);
+            if (layers == null) {
+                LOGGER.error("The vanilla HUD layer stack is missing; the heal popup stays hidden.");
+                return;
+            }
             layers.add((graphics, deltaTracker) -> render(graphics));
         } catch (ReflectiveOperationException | ClassCastException e) {
             LOGGER.error("Could not install the lifesteal HUD layer; the heal popup stays hidden.", e);

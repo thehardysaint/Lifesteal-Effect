@@ -34,15 +34,17 @@ Available for **Forge** on Minecraft **1.12.2** and **1.16.5**, for **Forge**, *
 
 | Forge | Fabric | NeoForge |
 |:---|:---|:---|
-| [1.12.2](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.12.2.jar) | | |
-| [1.16.5](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.16.5.jar) | [1.16.5](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.16.5.jar) | |
-| [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.20.1.jar) | [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.20.1.jar) | [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-neoforge-1.20.1.jar) |
-| [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.21.jar) | [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.21.jar) | [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-neoforge-1.21.jar) |
-| [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.21.1.jar) | [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.21.1.jar) | [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-neoforge-1.21.1.jar) |
+| [1.12.2](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-forge-1.12.2.jar) | | |
+| [1.16.5](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-forge-1.16.5.jar) | [1.16.5](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-fabric-1.16.5.jar) | |
+| [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-forge-1.20.1.jar) | [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-fabric-1.20.1.jar) | [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-neoforge-1.20.1.jar) |
+| [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-forge-1.21.jar) | [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-fabric-1.21.jar) | [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-neoforge-1.21.jar) |
+| [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-forge-1.21.1.jar) | [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-fabric-1.21.1.jar) | [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.5/lifesteal-1.3.5-neoforge-1.21.1.jar) |
 
-Those are the current release (**1.3.4**); each link goes straight to the jar on the release page. Pick the row for your Minecraft version and the column for your loader — install exactly one jar. Older versions are listed on the [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
+Those are the current release (**1.3.5**); each link goes straight to the jar on the release page. Pick the row for your Minecraft version and the column for your loader — install exactly one jar. Older versions are listed on the [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
 
 Minecraft has no 1.21.0 release. The 1.21 line is published as **1.21** and **1.21.1**, the two real versions in that line.
+
+Every jar is pinned to one Minecraft version. A 1.21 jar does not start on 1.21.1, and a 1.21.1 jar does not start on 1.21. Use the jar that matches your game exactly.
 
 | Where | Link |
 |:---|:---|
@@ -87,6 +89,7 @@ All released versions, in chronological order.
 | 8 | 2026-12-04 | **1.3.2** | Forge, Fabric, NeoForge | Loader parity pass — one config vocabulary and one set of value ranges |
 | 9 | 2026-12-05 | **1.3.3** | Forge 1.12.2, Forge + Fabric 1.16.5, Forge + Fabric + NeoForge 1.20.1 | **Minecraft 1.12.2 and 1.16.5 support** — same effect, logic and 21 options on every version |
 | 10 | 2026-12-10 | **1.3.4** | Forge 1.12.2/1.16.5/1.20.1/1.21/1.21.1, Fabric 1.16.5/1.20.1/1.21/1.21.1, NeoForge 1.20.1/1.21/1.21.1 | **Minecraft 1.21 and 1.21.1 support** on all three loaders, every version re-published in one release (12 jars) |
+| 11 | 2026-12-10 | **1.3.5** | Forge 1.12.2/1.16.5/1.20.1/1.21/1.21.1, Fabric 1.16.5/1.20.1/1.21/1.21.1, NeoForge 1.20.1/1.21/1.21.1 | **Version pins** — the 1.21 and 1.21.1 jars no longer load on each other's game version |
 
 Per-version changelogs live in [`releases/`](releases/), one combined file per release; the master changelog is [`CHANGELOG.md`](CHANGELOG.md).
 

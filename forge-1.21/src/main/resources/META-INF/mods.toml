@@ -17,7 +17,7 @@ When a player with the Lifesteal Effect deals positive damage to a living entity
 [[dependencies.${mod_id}]]
 modId="forge"
 type="required"
-versionRange="[${forge_version},)"
+versionRange="${forge_version_range}"
 ordering="NONE"
 side="BOTH"
 

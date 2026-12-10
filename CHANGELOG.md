@@ -340,3 +340,35 @@ the heal maths and the 21 options are identical on every version.
   1.21.1, which are the two real versions in that line.
 - Every earlier build in this release is unchanged in behaviour; it is rebuilt
   only so that all twelve jars share one version number and one page.
+
+---
+
+## [1.3.5] — all loaders, Minecraft 1.12.2 through 1.21.1 — 2026-12-10 (version pins)
+
+A safety release. Every module is rebuilt at 1.3.5. No gameplay balance changes:
+the effect, the heal maths and the 21 options are unchanged.
+
+### Fixed
+- **A 1.21 jar could start on 1.21.1, and a 1.21.1 jar on 1.21.** The declared
+  loader ranges were open-ended (Forge `[51.0.33,)` and `[52.1.21,)`, NeoForge
+  `[21.0.0,)` and `[21.1.0,)`, Fabric `~1.21`) and the Minecraft range allowed
+  the whole 1.21 line, so the wrong jar loaded and failed later at runtime. Each
+  jar now declares exactly one game version: Forge `[51.0.33,52)` and
+  `[52.1.21,53)`, NeoForge `[21.0.0,21.1.0)` and `[21.1.0,22.0.0)`, Minecraft
+  `[1.21,1.21.1)` and `[1.21.1,1.22)`, Fabric `>=1.21 <1.21.1` and
+  `>=1.21.1 <1.22`.
+- **Forge 1.21: the HUD layer install could throw** when the client window or the
+  vanilla HUD layer stack was not ready. It now logs a message and stops.
+
+### Changed
+- NeoForge 1.21: the config comments said "Forge"; they now say NeoForge.
+- `mod_version` bumped to `1.3.5` in all twelve modules.
+
+### Compatibility
+- Minecraft 1.12.2 (Forge 14.23.5.2847+, Java 8), 1.16.5 (Forge 36.2.39+,
+  Fabric Loader 0.14.0+ / Fabric API 0.42.0+1.16, Java 8), 1.20.1 (Forge
+  47.4.27+, Fabric Loader 0.16.10+ / Fabric API 0.92.12+1.20.1, NeoForge
+  47.1.106+, Java 17), 1.21 (Forge 51.0.33–51.x, Fabric API 0.102.0+1.21,
+  NeoForge 21.0.x, Java 21) and 1.21.1 (Forge 52.1.21–52.x, Fabric API
+  0.116.19+1.21.1, NeoForge 21.1.x, Java 21).
+- Existing config files and worlds are unaffected.

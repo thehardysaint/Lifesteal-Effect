@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Common-config for the Lifesteal Effect mod.
  *
- * <p>Forge writes the resolved file to {@code config/lifesteal-common.toml} on
+ * <p>NeoForge writes the resolved file to {@code config/lifesteal-common.toml} on
  * first launch (server side, since the effect runs server-side). Every gameplay
  * value is tunable here so server owners can rebalance the effect without a
  * rebuild. Edit the file, then restart the world/server to apply changes.</p>
@@ -178,7 +178,7 @@ public final class LifestealConfig {
     private LifestealConfig() {
     }
 
-    // --- Convenience accessors (resolve the ForgeConfigValue to a primitive once) ---
+    // --- Convenience accessors (resolve the config value to a primitive once) ---
 
     public static boolean enabled() {
         return ENABLED.get();
