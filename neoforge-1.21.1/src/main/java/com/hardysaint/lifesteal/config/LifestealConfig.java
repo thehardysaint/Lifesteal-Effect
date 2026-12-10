@@ -1,6 +1,6 @@
 package com.hardysaint.lifesteal.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Common-config for the Lifesteal Effect mod.
@@ -15,31 +15,31 @@ import net.minecraftforge.common.ForgeConfigSpec;
  * throws at runtime.</p>
  */
 public final class LifestealConfig {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec SPEC;
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.BooleanValue ENABLED;
-    public static final ForgeConfigSpec.EnumValue<HealMode> HEAL_MODE;
-    public static final ForgeConfigSpec.DoubleValue HEAL_BASE_AMOUNT;
-    public static final ForgeConfigSpec.DoubleValue HEAL_PER_AMPLIFIER;
-    public static final ForgeConfigSpec.DoubleValue HEAL_PERCENTAGE_OF_DAMAGE;
-    public static final ForgeConfigSpec.DoubleValue MAX_HEAL_PER_HIT;
-    public static final ForgeConfigSpec.IntValue AMPLIFIER_CAP;
-    public static final ForgeConfigSpec.DoubleValue MIN_DAMAGE_TO_TRIGGER;
-    public static final ForgeConfigSpec.BooleanValue ALLOW_PROJECTILE;
-    public static final ForgeConfigSpec.BooleanValue ALLOW_INDIRECT;
-    public static final ForgeConfigSpec.BooleanValue BLACKLIST_BOSSES;
-    public static final ForgeConfigSpec.BooleanValue BLACKLIST_PLAYERS;
-    public static final ForgeConfigSpec.BooleanValue RESPECT_MAX_HEALTH;
+    public static final ModConfigSpec.BooleanValue ENABLED;
+    public static final ModConfigSpec.EnumValue<HealMode> HEAL_MODE;
+    public static final ModConfigSpec.DoubleValue HEAL_BASE_AMOUNT;
+    public static final ModConfigSpec.DoubleValue HEAL_PER_AMPLIFIER;
+    public static final ModConfigSpec.DoubleValue HEAL_PERCENTAGE_OF_DAMAGE;
+    public static final ModConfigSpec.DoubleValue MAX_HEAL_PER_HIT;
+    public static final ModConfigSpec.IntValue AMPLIFIER_CAP;
+    public static final ModConfigSpec.DoubleValue MIN_DAMAGE_TO_TRIGGER;
+    public static final ModConfigSpec.BooleanValue ALLOW_PROJECTILE;
+    public static final ModConfigSpec.BooleanValue ALLOW_INDIRECT;
+    public static final ModConfigSpec.BooleanValue BLACKLIST_BOSSES;
+    public static final ModConfigSpec.BooleanValue BLACKLIST_PLAYERS;
+    public static final ModConfigSpec.BooleanValue RESPECT_MAX_HEALTH;
 
-    public static final ForgeConfigSpec.BooleanValue VISUAL_OVERLAY_ENABLED;
-    public static final ForgeConfigSpec.IntValue VISUAL_POPUP_COLOR;
-    public static final ForgeConfigSpec.IntValue VISUAL_POPUP_DURATION_TICKS;
-    public static final ForgeConfigSpec.DoubleValue VISUAL_POPUP_RISE_PIXELS;
-    public static final ForgeConfigSpec.BooleanValue VISUAL_HEART_BOUNCE_ENABLED;
-    public static final ForgeConfigSpec.IntValue VISUAL_HEART_BOUNCE_DURATION_TICKS;
-    public static final ForgeConfigSpec.BooleanValue VISUAL_POPUP_SHOW_DECIMAL;
-    public static final ForgeConfigSpec.BooleanValue VISUAL_ONLY_SELF;
+    public static final ModConfigSpec.BooleanValue VISUAL_OVERLAY_ENABLED;
+    public static final ModConfigSpec.IntValue VISUAL_POPUP_COLOR;
+    public static final ModConfigSpec.IntValue VISUAL_POPUP_DURATION_TICKS;
+    public static final ModConfigSpec.DoubleValue VISUAL_POPUP_RISE_PIXELS;
+    public static final ModConfigSpec.BooleanValue VISUAL_HEART_BOUNCE_ENABLED;
+    public static final ModConfigSpec.IntValue VISUAL_HEART_BOUNCE_DURATION_TICKS;
+    public static final ModConfigSpec.BooleanValue VISUAL_POPUP_SHOW_DECIMAL;
+    public static final ModConfigSpec.BooleanValue VISUAL_ONLY_SELF;
 
     /** How the amplifier maps onto the heal amount. */
     public enum HealMode {
