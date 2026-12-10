@@ -28,7 +28,7 @@ anything older.
 
 1. Install **Fabric Loader** 0.16.10+ for Minecraft 1.20.1.
 2. Download **Fabric API** for 1.20.1 and drop it in `mods/`.
-3. Drop `lifesteal-<version>-fabric.jar` in `mods/` — install exactly one loader jar.
+3. Drop `lifesteal-<version>-fabric-1.20.1.jar` in `mods/` — install exactly one loader jar.
 
 ## Getting the effect
 
@@ -101,7 +101,7 @@ server-side; the overlay just makes it feel good to land.
 ./gradlew build
 ```
 
-Output: `build/libs/lifesteal-<version>-fabric.jar` (the loadable jar) and
+Output: `build/libs/lifesteal-<version>-fabric-1.20.1.jar` (the loadable jar) and
 `build/libs/lifesteal-<version>-fabric-sources.jar` (sources).
 
 Toolchain: Fabric Loom 1.6.11, Gradle 8.8, JDK 17+, Mojang official mappings.

@@ -1,16 +1,21 @@
 package com.hardysaint.lifesteal.client;
 
-import com.hardysaint.lifesteal.LifestealMod;
 import com.hardysaint.lifesteal.config.LifestealConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.lang.reflect.Field;
 import java.util.Deque;
 import java.util.Iterator;
 
@@ -27,13 +32,17 @@ import java.util.Iterator;
  * inventory never shows a "Regeneration" icon. The actual heal already happened
  * server-side; this just makes it feel good to land.</p>
  *
- * <p>Minecraft 1.20.5+ draws the HUD through {@code LayeredDraw}, so Forge 1.21
- * exposes {@link AddGuiOverlayLayersEvent} instead of the old
- * {@code RegisterGuiOverlaysEvent}. The layer is added last, which puts it above
- * the vanilla health row.</p>
+ * <p>Minecraft 1.20.5+ draws the HUD through {@code LayeredDraw}, and Forge 51
+ * (1.21) ships neither {@code IGuiOverlay} nor a GUI-layer registration event.
+ * The layer is therefore appended once to the vanilla HUD stack at client setup,
+ * through the private {@code Gui#layers} field, and draws above the health row.
+ * Forge 52 (1.21.1) has {@code AddGuiOverlayLayersEvent}, which the
+ * {@code forge-1.21.1} module uses instead.</p>
  */
-@Mod.EventBusSubscriber(value = net.minecraftforge.api.distmarker.Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class LifestealOverlay {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger("Lifesteal Effect");
 
     /** Full red heart sprite in the vanilla GUI atlas. */
     private static final ResourceLocation HEART_SPRITE = ResourceLocation.withDefaultNamespace("hud/heart/full");
@@ -45,10 +54,23 @@ public final class LifestealOverlay {
     }
 
     @SubscribeEvent
-    public static void registerLayer(AddGuiOverlayLayersEvent event) {
-        event.getLayeredDraw().add(
-                ResourceLocation.fromNamespaceAndPath(LifestealMod.MOD_ID, "lifesteal_heal"),
-                (graphics, deltaTracker) -> render(graphics));
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(LifestealOverlay::installLayer);
+    }
+
+    /**
+     * Appends the overlay to the vanilla HUD layer stack. Added last, so it draws
+     * above the health row.
+     */
+    private static void installLayer() {
+        try {
+            Field layersField = Gui.class.getDeclaredField("layers");
+            layersField.setAccessible(true);
+            LayeredDraw layers = (LayeredDraw) layersField.get(Minecraft.getInstance().gui);
+            layers.add((graphics, deltaTracker) -> render(graphics));
+        } catch (ReflectiveOperationException | ClassCastException e) {
+            LOGGER.error("Could not install the lifesteal HUD layer; the heal popup stays hidden.", e);
+        }
     }
 
     private static void render(GuiGraphics graphics) {
