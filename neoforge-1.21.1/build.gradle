@@ -16,6 +16,9 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    // Maven Central mirror first: shared CI runners get HTTP 429 rate limits
+    // from repo.maven.apache.org.
+    maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
     mavenCentral()
 }
 

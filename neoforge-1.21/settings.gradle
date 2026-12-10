@@ -1,5 +1,9 @@
 pluginManagement {
     repositories {
+        // Maven Central mirror first: shared CI runners get HTTP 429 rate limits
+        // from repo.maven.apache.org, and Gradle then fails to resolve the
+        // NeoGradle plugin classpath before the build even starts.
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
         gradlePluginPortal()
         maven { url = 'https://maven.neoforged.net/releases' }
     }
