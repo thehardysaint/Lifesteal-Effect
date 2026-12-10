@@ -71,7 +71,23 @@ jobs:
 
       - name: Build ${{ matrix.module }}
         working-directory: ${{ matrix.module }}
-        run: ./gradlew build --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
+
+      # GitHub only keeps a generic "exit code 1" note for a failed step, so the
+      # real compiler or Gradle message is copied into the check annotation.
+      - name: Report ${{ matrix.module }} failure
+        if: failure()
+        working-directory: ${{ matrix.module }}
+        run: |
+          if grep -qm1 'error:' build.log; then
+            summary=$(grep -m1 -A3 'error:' build.log)
+          else
+            summary=$(grep -m1 -A4 'What went wrong' build.log)
+          fi
+          summary=$(printf '%s' "$summary" | tr '\n' ' ' | tr -s ' ')
+          echo "::error title=Build failed (${{ matrix.module }})::${summary:0:900}"
 
       - name: Upload ${{ matrix.module }} jar
         uses: actions/upload-artifact@v7
