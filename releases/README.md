@@ -11,6 +11,8 @@ Each version folder contains:
 | `CHANGELOG.md` | The combined changelog for that release — the same text the GitHub release page shows, plus the link at the end of the page points back here. |
 | `lifesteal-<version>-<loader>-<mc>-src.zip` | The complete project (source, build script, Gradle wrapper) for that loader and Minecraft version, ready to `./gradlew build`. Up to 1.3.2 the name omits `<mc>` because only 1.20.1 was supported. |
 
+Minecraft has no 1.21.0 release, so the 1.21 line ships as **1.21** and **1.21.1**. A release that covers the whole line therefore carries both, plus every earlier version, and the same changes apply to all of them.
+
 Compiled jars are **not** stored here — download them from the
 [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
 
@@ -30,6 +32,7 @@ folder here. All pages use the same short format described under
 | 1.3.1 | [CHANGELOG.md](v1.3.1/CHANGELOG.md) | `forge`, `fabric`, `neoforge` |
 | 1.3.2 | [CHANGELOG.md](v1.3.2/CHANGELOG.md) | `forge`, `fabric`, `neoforge` |
 | 1.3.3 | [CHANGELOG.md](v1.3.3/CHANGELOG.md) | `forge` (1.12.2, 1.20.1), `fabric` (1.16.5, 1.20.1), `neoforge` (1.20.1) |
+| 1.3.4 | [CHANGELOG.md](v1.3.4/CHANGELOG.md) | `forge` (1.12.2, 1.16.5, 1.20.1, 1.21, 1.21.1), `fabric` (1.16.5, 1.20.1, 1.21, 1.21.1), `neoforge` (1.20.1, 1.21, 1.21.1) |
 
 The 1.0.0–1.2.1 archives are the original files recovered from the author's
 archive and are also kept, unchanged, under [`historical/`](../historical) — see

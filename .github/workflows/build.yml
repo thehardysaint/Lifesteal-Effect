@@ -39,6 +39,19 @@ jobs:
           # Minecraft 1.12.2 — Java 8, ForgeGradle 2.3
           - module: forge-1.12.2
             java: '8'
+          # Minecraft 1.21 and 1.21.1 — Java 21, the JDK Mojang ships with them
+          - module: forge-1.21
+            java: '21'
+          - module: fabric-1.21
+            java: '21'
+          - module: neoforge-1.21
+            java: '21'
+          - module: forge-1.21.1
+            java: '21'
+          - module: fabric-1.21.1
+            java: '21'
+          - module: neoforge-1.21.1
+            java: '21'
 
     steps:
       - name: Checkout

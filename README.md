@@ -3,13 +3,13 @@
 <img src="lifesteal_effect_icon.png" alt="Lifesteal Effect Logo" width="250">
 
 # 🩸 Lifesteal Effect
-### A lightweight, amplifier-driven Lifesteal status effect for Minecraft 1.20.1.
+### A lightweight, amplifier-driven Lifesteal status effect for Minecraft 1.12.2 through 1.21.1.
 
-![Minecraft 1.20.1](https://img.shields.io/badge/Minecraft-1.20.1-green?style=flat-square)
-![Forge 47.4.27](https://img.shields.io/badge/Forge-47.4.27+-orange?style=flat-square)
+![Minecraft 1.12.2-1.21.1](https://img.shields.io/badge/Minecraft-1.12.2%20%E2%86%92%201.21.1-green?style=flat-square)
+![Forge 52.1.21](https://img.shields.io/badge/Forge-52.1.21+-orange?style=flat-square)
 ![Fabric 0.16.10](https://img.shields.io/badge/Fabric-0.16.10+-1bd96a?style=flat-square)
-![NeoForge 47.1.106](https://img.shields.io/badge/NeoForge-47.1.106+-ffa200?style=flat-square)
-![Java 17](https://img.shields.io/badge/Java-17-blue?style=flat-square)
+![NeoForge 21.1.268](https://img.shields.io/badge/NeoForge-21.1.268+-ffa200?style=flat-square)
+![Java 8-21](https://img.shields.io/badge/Java-8%20%E2%86%92%2021-blue?style=flat-square)
 ![License: ARR](https://img.shields.io/badge/License-All_Rights_Reserved-red?style=flat-square)
 
 [![Latest release](https://img.shields.io/github/v/release/thehardysaint/Lifesteal-Effect?style=flat-square&label=latest)](https://github.com/thehardysaint/Lifesteal-Effect/releases/latest)
@@ -24,7 +24,7 @@
 
 When a player with the `lifesteal:lifesteal` effect active deals damage to a living entity, they are healed by a configurable amount. The healing is driven by the effect's amplifier level, calculated server-side, and visualised on the attacker's screen with a bouncing heart indicator and a "+N" HP popup — no vanilla Regeneration effect is applied, so no stray potion icon appears in your inventory.
 
-Available for **Forge** on Minecraft **1.12.2** and **1.16.5**, and for **Forge**, **Fabric** and **NeoForge** on Minecraft **1.20.1**. Every build shares the same effect ID, the same gameplay logic and the same 21 config options, so a world can move between loaders without losing anything.
+Available for **Forge** on Minecraft **1.12.2** and **1.16.5**, for **Forge**, **Fabric** and **NeoForge** on **1.20.1**, **1.21** and **1.21.1**, and for **Fabric** on **1.16.5**. Every build shares the same effect ID, the same gameplay logic and the same 21 config options, so a world can move between loaders without losing anything.
 
 ---
 
@@ -34,11 +34,15 @@ Available for **Forge** on Minecraft **1.12.2** and **1.16.5**, and for **Forge*
 
 | Forge | Fabric | NeoForge |
 |:---|:---|:---|
-| [1.12.2 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge-1.12.2.jar) | | |
-| [1.16.5 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge-1.16.5.jar) | [1.16.5 Fabric](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-fabric-1.16.5.jar) | |
-| [1.20.1 Forge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-forge-1.20.1.jar) | [1.20.1 Fabric](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-fabric-1.20.1.jar) | [1.20.1 NeoForge](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.3/lifesteal-1.3.3-neoforge-1.20.1.jar) |
+| [1.12.2](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.12.2.jar) | | |
+| [1.16.5](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.16.5.jar) | [1.16.5](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.16.5.jar) | |
+| [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.20.1.jar) | [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.20.1.jar) | [1.20.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-neoforge-1.20.1.jar) |
+| [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.21.jar) | [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.21.jar) | [1.21](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-neoforge-1.21.jar) |
+| [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-forge-1.21.1.jar) | [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-fabric-1.21.1.jar) | [1.21.1](https://github.com/thehardysaint/Lifesteal-Effect/releases/download/v1.3.4/lifesteal-1.3.4-neoforge-1.21.1.jar) |
 
-Those are the current release (**1.3.3**); each link goes straight to the jar on the release page. Pick the row for your Minecraft version and the column for your loader — install exactly one jar. Older versions are listed on the [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
+Those are the current release (**1.3.4**); each link goes straight to the jar on the release page. Pick the row for your Minecraft version and the column for your loader — install exactly one jar. Older versions are listed on the [Releases](https://github.com/thehardysaint/Lifesteal-Effect/releases) page.
+
+Minecraft has no 1.21.0 release. The 1.21 line is published as **1.21** and **1.21.1**, the two real versions in that line.
 
 | Where | Link |
 |:---|:---|
@@ -56,6 +60,12 @@ Pick the **one** jar that matches the loader you launch with. They are the same 
 | 1.20.1 | Forge | `lifesteal-<version>-forge-1.20.1.jar` |
 | 1.20.1 | Fabric | `lifesteal-<version>-fabric-1.20.1.jar` |
 | 1.20.1 | NeoForge | `lifesteal-<version>-neoforge-1.20.1.jar` |
+| 1.21 | Forge | `lifesteal-<version>-forge-1.21.jar` |
+| 1.21 | Fabric | `lifesteal-<version>-fabric-1.21.jar` |
+| 1.21 | NeoForge | `lifesteal-<version>-neoforge-1.21.jar` |
+| 1.21.1 | Forge | `lifesteal-<version>-forge-1.21.1.jar` |
+| 1.21.1 | Fabric | `lifesteal-<version>-fabric-1.21.1.jar` |
+| 1.21.1 | NeoForge | `lifesteal-<version>-neoforge-1.21.1.jar` |
 
 Source archives per version live in [`releases/`](releases/) (see [`releases/README.md`](releases/README.md)); they are deliberately not attached to the release pages.
 
@@ -76,6 +86,7 @@ All released versions, in chronological order.
 | 7 | 2026-12-04 | **1.3.1** | Forge, Fabric, NeoForge | **NeoForge 1.20.1 added**, unified release pipeline |
 | 8 | 2026-12-04 | **1.3.2** | Forge, Fabric, NeoForge | Loader parity pass — one config vocabulary and one set of value ranges |
 | 9 | 2026-12-05 | **1.3.3** | Forge 1.12.2, Forge + Fabric 1.16.5, Forge + Fabric + NeoForge 1.20.1 | **Minecraft 1.12.2 and 1.16.5 support** — same effect, logic and 21 options on every version |
+| 10 | 2026-12-10 | **1.3.4** | Forge 1.12.2/1.16.5/1.20.1/1.21/1.21.1, Fabric 1.16.5/1.20.1/1.21/1.21.1, NeoForge 1.20.1/1.21/1.21.1 | **Minecraft 1.21 and 1.21.1 support** on all three loaders, every version re-published in one release (12 jars) |
 
 Per-version changelogs live in [`releases/`](releases/), one combined file per release; the master changelog is [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -120,6 +131,12 @@ Apply the effect with standard vanilla commands:
 /effect give @s lifesteal:lifesteal infinite 5
 ```
 
+On Minecraft 1.12.2 the command has no effect namespace:
+
+```mcfunction
+/effect @s lifesteal 600 1
+```
+
 ---
 
 ## Requirements
@@ -132,14 +149,20 @@ Apply the effect with standard vanilla commands:
 | 1.20.1 | **Forge** | Forge **47.4.27+**, Java 17 |
 | 1.20.1 | **Fabric** | Fabric Loader **0.16.10+**, [Fabric API](https://modrinth.com/mod/fabric-api) **0.92.12+1.20.1**, Java 17 |
 | 1.20.1 | **NeoForge** | NeoForge **47.1.106+**, Java 17 |
+| 1.21 | **Forge** | Forge **51.0.33+**, Java 21 |
+| 1.21 | **Fabric** | Fabric Loader **0.16.10+**, [Fabric API](https://modrinth.com/mod/fabric-api) **0.102.0+1.21**, Java 21 |
+| 1.21 | **NeoForge** | NeoForge **21.0.167+**, Java 21 |
+| 1.21.1 | **Forge** | Forge **52.1.21+**, Java 21 |
+| 1.21.1 | **Fabric** | Fabric Loader **0.16.10+**, [Fabric API](https://modrinth.com/mod/fabric-api) **0.116.19+1.21.1**, Java 21 |
+| 1.21.1 | **NeoForge** | NeoForge **21.1.268+**, Java 21 |
 
-Fabric Loader 0.16.10 is a hard requirement because Fabric API 0.92.12 refuses to start on anything older.
+Minecraft 1.20.5 and newer run on Java 21, so the 1.21 builds target Java 21. Fabric Loader 0.16.10 is a hard requirement on 1.20.1 because Fabric API 0.92.12 refuses to start on anything older.
 
 ---
 
 ## Installation
 
-1. Install the Minecraft version you want (**1.12.2**, **1.16.5** or **1.20.1**) with the matching loader — Forge, and on 1.20.1 also Fabric (plus Fabric API) or NeoForge.
+1. Install the Minecraft version you want (**1.12.2**, **1.16.5**, **1.20.1**, **1.21** or **1.21.1**) with the matching loader — Forge, and on 1.16.5 and newer also Fabric (plus Fabric API) or, from 1.20.1, NeoForge.
 2. Download the jar for that game version **and** loader from the quick links above.
 3. Drop the jar into your `mods/` folder — install exactly one.
 4. Launch the game.
@@ -152,8 +175,8 @@ Config files are generated on first launch and are read server-side, so on a ded
 
 | Build | File | Format |
 |:---|:---|:---|
-| Forge 1.20.1 / NeoForge 1.20.1 | `config/lifesteal-common.toml` | TOML, comments included |
-| Fabric 1.20.1 / Fabric 1.16.5 | `config/lifesteal.json5` | JSON with `//` comments |
+| Forge 1.20.1 / 1.21 / 1.21.1, NeoForge 1.20.1 / 1.21 / 1.21.1 | `config/lifesteal-common.toml` | TOML, comments included |
+| Fabric 1.20.1 / 1.21 / 1.21.1, Fabric 1.16.5 | `config/lifesteal.json5` | JSON with `//` comments |
 | Forge 1.16.5 | `config/lifesteal-common.toml` | TOML, comments included |
 | Forge 1.12.2 | `config/lifesteal.cfg` | Classic 1.12.2 `Configuration` file, same categories |
 
@@ -167,7 +190,7 @@ Config files are generated on first launch and are read server-side, so on a ded
 | `limits` | `respectMaxHealth` |
 | `visual` | `overlayEnabled`, `popupColor`, `popupDurationTicks`, `popupRisePixels`, `heartBounceEnabled`, `heartBounceDurationTicks`, `popupShowDecimal`, `onlySelf` |
 
-All three builds use the **same option names, defaults and ranges** — only the file format differs: Forge/NeoForge nest the keys under the five TOML tables above, Fabric's `lifesteal.json5` is a flat JSON object with identical key names. Values outside a range are clamped to it (with a log warning) on every loader, so a bad edit cannot silently change gameplay differently per platform. Fabric still reads the `visual…`-prefixed key names written by the 1.2.1–1.3.1 builds and migrates them on load.
+Every build uses the **same option names, defaults and ranges** — only the file format differs: Forge/NeoForge nest the keys under the five TOML tables above, Fabric's `lifesteal.json5` is a flat JSON object with identical key names. Values outside a range are clamped to it (with a log warning) on every loader, so a bad edit cannot silently change gameplay differently per platform. Fabric still reads the `visual…`-prefixed key names written by the 1.2.1–1.3.1 builds and migrates them on load.
 
 Restart the world (or the server) after editing. Every option is documented in the generated file itself.
 
@@ -175,21 +198,29 @@ Restart the world (or the server) after editing. Every option is documented in t
 
 ## Building from Source
 
-Requires **JDK 17**. Each loader is an independent Gradle project:
+Requires **JDK 21** for the 1.21 modules and **JDK 17** for the 1.20.1 modules. Each loader is an independent Gradle project:
 
 ```bash
 git clone https://github.com/thehardysaint/Lifesteal-Effect.git
-cd Lifesteal-Effect/forge      # or fabric, or neoforge
+cd Lifesteal-Effect/forge-1.21      # or fabric-1.21, neoforge-1.21, forge, fabric, neoforge, …
 ./gradlew build
 ```
 
-The jar appears in `build/libs/lifesteal-<version>-<loader>.jar`.
+The jar appears in `build/libs/lifesteal-<version>-<loader>-<mc>.jar`.
 
-- `forge/` — ForgeGradle 6, Forge 47.4.27
-- `fabric/` — Fabric Loom 1.6, Loader 0.16.10, Fabric API 0.92.12+1.20.1
-- `neoforge/` — NeoGradle 7 (userdev), NeoForge 47.1.106 for 1.20.1, Gradle 8.13
+| Module | Game | Toolchain | Needs |
+|:---|:---|:---|:---|
+| `forge/` | 1.20.1 Forge | ForgeGradle 6, Forge 47.4.27 | JDK 17 |
+| `fabric/` | 1.20.1 Fabric | Loom 1.6.11, Loader 0.16.10, API 0.92.12+1.20.1 | JDK 17 to run Gradle |
+| `neoforge/` | 1.20.1 NeoForge | NeoGradle 7, NeoForge 47.1.106, Gradle 8.13 | JDK 17 |
+| `forge-1.21/` | 1.21 Forge | ForgeGradle 6.x, Forge 51.0.33 | JDK 21 |
+| `fabric-1.21/` | 1.21 Fabric | Loom 1.7.4, Loader 0.16.10, API 0.102.0+1.21 | JDK 21 |
+| `neoforge-1.21/` | 1.21 NeoForge | NeoGradle 7.0.192, NeoForge 21.0.167, Gradle 8.13 | JDK 21 |
+| `forge-1.21.1/` | 1.21.1 Forge | ForgeGradle 6.x, Forge 52.1.21 | JDK 21 |
+| `fabric-1.21.1/` | 1.21.1 Fabric | Loom 1.7.4, Loader 0.16.10, API 0.116.19+1.21.1 | JDK 21 |
+| `neoforge-1.21.1/` | 1.21.1 NeoForge | NeoGradle 7.0.192, NeoForge 21.1.268, Gradle 8.13 | JDK 21 |
 
-`./gradlew runClient` / `runServer` are available in `forge/` and `fabric/`; the NeoForge module is built with the NeoGradle userdev plugin and compiled against the NeoForge 47.1.106 dev bundle.
+`./gradlew runClient` / `runServer` are available in the Forge, Fabric and NeoForge projects of every supported Minecraft version.
 
 Older Minecraft versions are separate Gradle projects with their own toolchains:
 
@@ -210,16 +241,22 @@ Lifesteal-Effect/
 ├── LICENSE.md                   ← All Rights Reserved
 ├── CONTRIBUTING.md
 ├── lifesteal_effect_icon.png
-├── .github/workflows/           ← CI: build.yml (3 loaders) + release.yml (tag-driven)
+├── .github/workflows/           ← CI: build.yml (all modules) + release.yml (tag-driven)
 ├── forge/                       ← Forge 1.20.1 project
 ├── fabric/                      ← Fabric 1.20.1 project
 ├── neoforge/                    ← NeoForge 1.20.1 project
+├── forge-1.21/                  ← Forge 1.21 project
+├── fabric-1.21/                 ← Fabric 1.21 project
+├── neoforge-1.21/               ← NeoForge 1.21 project
+├── forge-1.21.1/                ← Forge 1.21.1 project
+├── fabric-1.21.1/               ← Fabric 1.21.1 project
+├── neoforge-1.21.1/             ← NeoForge 1.21.1 project
 ├── forge-1.16.5/                ← Forge 1.16.5 project
 ├── fabric-1.16.5/               ← Fabric 1.16.5 project
 ├── forge-1.12.2/                ← Forge 1.12.2 project
 ├── releases/                    ← per-version changelog + source archives
 │   ├── README.md                ← index of every version
-│   ├── v1.0.0/ … v1.3.1/
+│   ├── v1.0.0/ … v1.3.4/
 │   └── …
 ├── historical/                  ← original 1.0.0–1.2.1 artifacts (byte-for-byte)
 └── docs/HISTORICAL-RELEASES.md   ← provenance and SHA-256 checksums

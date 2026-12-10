@@ -1,0 +1,86 @@
+// Classic buildscript application of Loom, matching the other Fabric modules in
+// this repository. Loom 1.7.x is the line that supports Minecraft 1.21.
+buildscript {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath "net.fabricmc:fabric-loom:${loom_version}"
+    }
+}
+
+apply plugin: 'fabric-loom'
+apply plugin: 'maven-publish'
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    // Single source set; client classes live in a sub-package and are guarded
+    // with entrypoint selection.
+    mods {
+        "lifesteal" {
+            sourceSet sourceSets.main
+        }
+    }
+
+    runs {
+        configureEach {
+            // Show mixin warnings/errors clearly in the console during dev runs.
+            vmArg "-Dfabric.debug.mixin.logger=true"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // Mojang official mappings keep class/method names identical to the
+    // Forge/NeoForge source, so the port is a 1:1 translation of platform APIs.
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    def version = project.mod_version
+    inputs.property "version", version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+// Predictable release artifact name shared with every other module:
+// lifesteal-<version>-<loader>-<mc>.jar
+tasks.named('remapJar') {
+    archiveFileName = "lifesteal-${project.mod_version}-fabric-${project.minecraft_version}.jar"
+}
+
+tasks.named('remapSourcesJar') {
+    archiveFileName = "lifesteal-${project.mod_version}-fabric-sources.jar"
+}
+
+jar {
+    from("../LICENSE.md")
+}

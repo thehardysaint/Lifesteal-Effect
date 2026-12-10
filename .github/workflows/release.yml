@@ -4,18 +4,17 @@ name: Release
 #   git tag -a v1.3.4 -m "Lifesteal Effect 1.3.4" && git push origin v1.3.4
 #
 # Release pages carry ONLY the loader jars. A release may ship several
-# Minecraft versions at once: the 1.20.1 jars are lifesteal-<version>-<loader>.jar,
-# and the older-version jars carry their game version too
-# (lifesteal-<version>-<loader>-<mc>.jar) so they can sit side by side.
+# Minecraft versions at once: every jar is named
+# lifesteal-<version>-<loader>-<mc>.jar so they can sit side by side.
 # The combined changelog and the source archives live in the repository under
 # releases/v<version>/, and every release page ends with a link to that folder.
 #
 # Every module is built in its own job with the JDK its toolchain needs, exactly
 # like the Build workflow, so a release never depends on switching JVMs mid-job.
 #
-# If historical/1.20.1/<loader>/<version>/ exists (the original compiled JAR
-# recovered from the retired development repository's archive), those exact
-# files are published unchanged instead of building from source.
+# If historical/<version>/ exists (original compiled JARs recovered from the
+# retired development repository's archive), those exact files are published
+# unchanged instead of building from source.
 #
 # It can also be run manually from the Actions tab.
 
@@ -26,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version (e.g. 1.3.3).'
+        description: 'Release version (e.g. 1.3.4).'
         required: true
         type: string
 
@@ -52,7 +51,7 @@ jobs:
       - name: Resolve version and release kind
         id: resolve
         shell: bash
-        run: |
+        run: |-
           set -euo pipefail
           if [ -n "${{ inputs.version }}" ]; then
             VERSION="${{ inputs.version }}"
@@ -87,7 +86,7 @@ jobs:
 
       - name: Collect the original archived jars
         shell: bash
-        run: |
+        run: |-
           set -euo pipefail
           mkdir -p out
           while IFS= read -r -d '' dir; do
@@ -146,17 +145,24 @@ jobs:
 
       - name: Check the release notes and versions
         shell: bash
-        run: |
+        run: |-
           set -euo pipefail
           NOTES="releases/v${VERSION}/CHANGELOG.md"
           if [ ! -f "$NOTES" ]; then
             echo "::error::Missing ${NOTES}. Every release needs a combined changelog in its version folder."
             exit 1
           fi
-          for module in forge fabric neoforge forge-1.16.5 fabric-1.16.5 forge-1.12.2; do
+          for module in forge fabric neoforge \
+                        forge-1.16.5 fabric-1.16.5 forge-1.12.2 \
+                        forge-1.21 fabric-1.21 neoforge-1.21 \
+                        forge-1.21.1 fabric-1.21.1 neoforge-1.21.1; do
             MOD_VERSION="$(grep -E '^mod_version=' "$module/gradle.properties" | cut -d= -f2 | tr -d '[:space:]')"
             if [ "$MOD_VERSION" != "${VERSION}" ]; then
               echo "::error::$module/gradle.properties says ${MOD_VERSION} but the release is ${VERSION}. Bump mod_version first."
+              exit 1
+            fi
+            if ! grep -q "lifesteal-${VERSION}-" "$NOTES"; then
+              echo "::error::${NOTES} does not mention the lifesteal-${VERSION}- jar names."
               exit 1
             fi
           done
@@ -184,6 +190,18 @@ jobs:
             java: '17'
           - module: forge-1.12.2
             java: '8'
+          - module: forge-1.21
+            java: '21'
+          - module: fabric-1.21
+            java: '21'
+          - module: neoforge-1.21
+            java: '21'
+          - module: forge-1.21.1
+            java: '21'
+          - module: fabric-1.21.1
+            java: '21'
+          - module: neoforge-1.21.1
+            java: '21'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -231,7 +249,7 @@ jobs:
 
       - name: Package release assets and notes
         shell: bash
-        run: |
+        run: |-
           set -euo pipefail
           # Release pages carry only the loader jars.
           rm -f out/*-sources.jar

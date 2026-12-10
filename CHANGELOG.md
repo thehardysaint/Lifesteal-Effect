@@ -296,3 +296,47 @@ value ranges. No gameplay balance changes.
   atlas cell instead of the custom 1.20.1 sprite. Behaviour is unaffected.
 - 1.12.2 reads its config once at startup; every other build reloads on
   world/server start.
+
+---
+
+## [1.3.4] — all loaders, Minecraft 1.12.2 through 1.21.1 — 2026-12-10 (1.21 support)
+
+Adds the Minecraft 1.21 line and re-publishes every earlier build, so one
+release page carries all twelve jars. No gameplay balance changes: the effect,
+the heal maths and the 21 options are identical on every version.
+
+### Added
+- **Minecraft 1.21** for Forge (`forge-1.21/`, Forge 51.0.33), Fabric
+  (`fabric-1.21/`, Fabric API 0.102.0+1.21) and NeoForge (`neoforge-1.21/`,
+  NeoForge 21.0.167). All three build for Java 21, the JDK Mojang ships with
+  1.20.5 and newer.
+- **Minecraft 1.21.1** for Forge (`forge-1.21.1/`, Forge 52.1.21), Fabric
+  (`fabric-1.21.1/`, Fabric API 0.116.19+1.21.1) and NeoForge
+  (`neoforge-1.21.1/`, NeoForge 21.1.268).
+
+### Changed
+- The heal notification is a typed `CustomPacketPayload` with a `StreamCodec`
+  on every 1.21 build, registered through PayloadTypeRegistry (Fabric),
+  `RegisterPayloadHandlersEvent` (NeoForge) and the Forge 1.20.5+ SimpleChannel
+  builder. Minecraft 1.20.5 removed the old identifier-plus-buffer packets.
+- The HUD overlay registers as a GUI layer: `AddGuiOverlayLayersEvent` on
+  Forge, `RegisterGuiLayersEvent.registerAboveAll` on NeoForge and
+  `HudRenderCallback` on Fabric. The old `IGuiOverlay` interface is gone.
+- The HUD heart is drawn from the vanilla `minecraft:hud/heart/full` sprite
+  instead of a slice of `textures/gui/icons.png`.
+- The effect instance is found through `LivingEntity#getActiveEffects`, because
+  Minecraft 1.20.5+ looks effects up by `Holder<MobEffect>`.
+- NeoForge heals from `LivingDamageEvent.Post` (final damage) because the
+  single `LivingDamageEvent` was split into `Pre` and `Post`.
+- NeoForge mod metadata moved to `META-INF/neoforge.mods.toml`, and the effect
+  registers against `Registries.MOB_EFFECT` with a `DeferredHolder`.
+- CI builds twelve modules, each in its own job with the JDK its toolchain
+  needs (8, 17 or 21); the release workflow refuses to publish when any
+  module's `mod_version` or the versioned changelog does not mention the new
+  jar names.
+
+### Notes
+- Minecraft has no 1.21.0 release. The 1.21 line is published as 1.21 and
+  1.21.1, which are the two real versions in that line.
+- Every earlier build in this release is unchanged in behaviour; it is rebuilt
+  only so that all twelve jars share one version number and one page.
